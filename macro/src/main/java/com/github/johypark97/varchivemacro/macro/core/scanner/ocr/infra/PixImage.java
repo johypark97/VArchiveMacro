@@ -1,11 +1,9 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.piximage.model;
+package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.piximage.exception.PixError;
-import java.awt.Rectangle;
+import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.exception.PixError;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 import org.bytedeco.javacpp.BytePointer;
 import org.bytedeco.javacpp.FloatPointer;
 import org.bytedeco.javacpp.IntPointer;
@@ -17,35 +15,35 @@ import org.bytedeco.leptonica.SEL;
 import org.bytedeco.leptonica.global.leptonica;
 
 public class PixImage implements AutoCloseable {
-    public final PIX pixInstance;
+    private final PIX pixInstance;
 
-    protected PixImage(PIX pixInstance) {
+    private PixImage(PIX pixInstance) {
         this.pixInstance = pixInstance;
     }
 
-    public PixImage(Path path) throws IOException {
+    public static PixImage from(Path path) throws IOException {
         if (!Files.exists(path)) {
-            throw new IOException(path + " (File not found)");
+            throw new IOException("File not found: " + path);
         }
 
-        pixInstance = leptonica.pixRead(path.toString());
+        PIX pixInstance = leptonica.pixRead(path.toString());
         if (pixInstance == null) {
-            throw new IOException(path + " (Failed to read file)");
+            throw new IOException("Failed to read file: " + path);
         }
+
+        return new PixImage(pixInstance);
     }
 
-    public PixImage(byte[] pngBytes) throws PixError {
-        pixInstance = leptonica.pixReadMemPng(pngBytes, pngBytes.length);
+    public static PixImage from(byte[] pngBytes) throws PixError {
+        PIX pixInstance = leptonica.pixReadMemPng(pngBytes, pngBytes.length);
         if (pixInstance == null) {
             throw new PixError("Error: pixReadMemPng()");
         }
+
+        return new PixImage(pixInstance);
     }
 
-    // -------------------------
-    // -------- Getters --------
-    // -------------------------
-
-    public byte[] getPngBytes() throws PixError {
+    public byte[] toPngBytes() throws PixError {
         try (BytePointer ptr_buffer = new BytePointer();
                 SizeTPointer ptr_size_t = new SizeTPointer(1)) {
             if (leptonica.pixWriteMemPng(ptr_buffer, ptr_size_t, pixInstance, 0) != 0) {
@@ -68,10 +66,6 @@ public class PixImage implements AutoCloseable {
         return pixInstance.h();
     }
 
-    // -------------------------------------
-    // -------- Create new instance --------
-    // -------------------------------------
-
     public PixImage copy() throws PixError {
         PIX pix = leptonica.pixCopy(null, pixInstance);
         if (pix == null) {
@@ -81,8 +75,8 @@ public class PixImage implements AutoCloseable {
         return new PixImage(pix);
     }
 
-    public PixImage crop(Rectangle rect) throws PixError {
-        try (BOX box = leptonica.boxCreate(rect.x, rect.y, rect.width, rect.height)) {
+    public PixImage crop(int x, int y, int width, int height) throws PixError {
+        try (BOX box = leptonica.boxCreate(x, y, width, height)) {
             if (box == null) {
                 throw new PixError("Error: boxCreate()");
             }
@@ -97,10 +91,6 @@ public class PixImage implements AutoCloseable {
             return new PixImage(pix);
         }
     }
-
-    // --------------------------------------------
-    // -------- Image processing - general --------
-    // --------------------------------------------
 
     public void contrastTRC(float factor) {
         // Return: pixd always
@@ -141,7 +131,7 @@ public class PixImage implements AutoCloseable {
 
             float[] data;
             try (FloatPointer p = new FloatPointer(size)) {
-                for (int i = 0; i < size; ++i) {
+                for (int i = 0; i < size; i++) {
                     if (leptonica.numaGetFValue(numa, i, p.getPointer(i)) != 0) {
                         leptonica.numaDestroy(numa);
                         throw new PixError("Error: numaGetCount()");
@@ -209,11 +199,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    // -----------------------------------------------------
-    // -------- Image processing - erode and dilate --------
-    // -----------------------------------------------------
-
-    public void erode(int originx, int originy, List<List<Integer>> kernel) throws PixError {
+    public void erode(int originx, int originy, int[][] kernel) throws PixError {
         try (SEL sel = createSel(kernel)) {
             sel.cx(originx);
             sel.cy(originy);
@@ -225,7 +211,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public void dilate(int originx, int originy, List<List<Integer>> kernel) throws PixError {
+    public void dilate(int originx, int originy, int[][] kernel) throws PixError {
         try (SEL sel = createSel(kernel)) {
             sel.cx(originx);
             sel.cy(originy);
@@ -237,10 +223,6 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    // ---------------------------
-    // -------- Utilities --------
-    // ---------------------------
-
     public float getGrayRatio(int factor, int threshold) throws PixError {
         float black;
         float sum = 0;
@@ -248,39 +230,35 @@ public class PixImage implements AutoCloseable {
 
         int length = histogram.length;
         int limit = Math.min(length, threshold);
-        for (int i = 0; i < limit; ++i) {
+        for (int i = 0; i < limit; i++) {
             sum += histogram[i];
         }
         black = sum;
-        for (int i = limit; i < length; ++i) {
+        for (int i = limit; i < length; i++) {
             sum += histogram[i];
         }
 
         return black / sum;
     }
 
-    // ----------------------------------------------
-    // -------- Image processing - protected --------
-    // ----------------------------------------------
-
     protected PixError copyToPixInstance(PIX pix) {
-        return (leptonica.pixCopy(pixInstance, pix) == null)
+        return leptonica.pixCopy(pixInstance, pix) == null
                 ? new PixError("Error: pixCopy()")
                 : null;
     }
 
-    protected SEL createSel(List<List<Integer>> kernel) throws PixError {
-        int height = kernel.size();
-        int width = kernel.stream().map(List::size).min(Integer::compareTo).orElse(0);
+    protected SEL createSel(int[][] kernel) throws PixError {
+        int width = kernel[0].length;
+        int height = kernel.length;
 
         SEL sel = leptonica.selCreate(height, width, (String) null);
         if (sel == null) {
             throw new PixError("Error: selCreate()");
         }
 
-        for (int row = 0; row < height; ++row) {
-            for (int column = 0; column < width; ++column) {
-                int value = kernel.get(row).get(column);
+        for (int row = 0; row < height; row++) {
+            for (int column = 0; column < width; column++) {
+                int value = kernel[row][column];
                 if (leptonica.selSetElement(sel, row, column, value) != 0) {
                     leptonica.selDestroy(sel);
                     sel.close();
@@ -293,9 +271,9 @@ public class PixImage implements AutoCloseable {
         return sel;
     }
 
-    // ----------------------------
-    // -------- Implements --------
-    // ----------------------------
+    PIX getPixInstance() {
+        return pixInstance;
+    }
 
     @Override
     public void close() {

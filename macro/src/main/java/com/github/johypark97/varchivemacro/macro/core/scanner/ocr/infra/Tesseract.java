@@ -1,36 +1,37 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.ocr;
+package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.piximage.model.PixImage;
+import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.exception.OcrInitializationError;
+import java.util.Objects;
 import org.bytedeco.javacpp.BytePointer;
 import org.bytedeco.tesseract.TessBaseAPI;
 
-public class DefaultOcrService implements OcrService {
+public class Tesseract implements AutoCloseable {
     private final TessBaseAPI tessBaseAPI;
 
-    public DefaultOcrService(String directory, String language) throws OcrInitializationError {
+    public Tesseract(String directory, String language) throws OcrInitializationError {
         tessBaseAPI = new TessBaseAPI();
 
         if (tessBaseAPI.Init(directory, language) != 0) {
-            throw new OcrInitializationError("OCR initialization failed.");
+            throw new OcrInitializationError("Tesseract OCR initialization failed.");
         }
     }
 
-    @Override
     public synchronized String run(PixImage pixImage) {
-        tessBaseAPI.SetImage(pixImage.pixInstance);
+        Objects.requireNonNull(pixImage);
+
+        tessBaseAPI.SetImage(pixImage.getPixInstance());
 
         try (BytePointer outText = tessBaseAPI.GetUTF8Text()) {
             return outText.getString();
         }
     }
 
-    @Override
     public void setWhitelist(String whitelist) {
         tessBaseAPI.SetVariable("tessedit_char_whitelist", whitelist);
     }
 
     @Override
-    public void close() {
+    public void close() throws Exception {
         tessBaseAPI.End();
     }
 }
