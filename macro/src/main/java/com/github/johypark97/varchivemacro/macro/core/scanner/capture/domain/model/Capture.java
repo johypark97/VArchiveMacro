@@ -1,61 +1,78 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.CaptureRegion;
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.RecordButton;
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.RecordPattern;
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecord;
-import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Song;
-import com.google.common.collect.HashBasedTable;
-import com.google.common.collect.Table;
-import java.util.stream.Stream;
+import java.util.Objects;
+import java.util.Optional;
 
 public class Capture {
-    private final Table<RecordButton, RecordPattern, SongRecord> songRecordTable =
-            HashBasedTable.create();
-
-    public final CaptureRegion region;
-    public final Song.Pack.Category category;
-    public final String scannedTitle;
-
+    private final int id;
+    private final CaptureImage captureImage;
+    private CaptureRegion<String> title;
+    private final CaptureRecord[] records = new CaptureRecord[16];
     private boolean analyzed;
 
-    public Capture(Song.Pack.Category category, String scannedTitle, CaptureRegion region) {
-        this.category = category;
-        this.region = region;
-        this.scannedTitle = scannedTitle;
+    public Capture(int id, CaptureImage captureImage) {
+        this.id = id;
+        this.captureImage = Objects.requireNonNull(captureImage);
+    }
+
+    private static int toIndex(CaptureButton button, CapturePattern pattern) {
+        return (button.getWeight() << 2) + pattern.getWeight();
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public CaptureImage getCaptureImage() {
+        return captureImage;
+    }
+
+    public Optional<CaptureRegion<String>> getTitle() {
+        return Optional.ofNullable(title);
+    }
+
+    public void setTitle(CaptureRegion<String> title) {
+        this.title = Objects.requireNonNull(title);
+    }
+
+    public Optional<CaptureRecord> getRecord(CaptureButton button, CapturePattern pattern) {
+        Objects.requireNonNull(button);
+        Objects.requireNonNull(pattern);
+
+        return Optional.ofNullable(records[toIndex(button, pattern)]);
+    }
+
+    public void setRecord(CaptureButton button, CapturePattern pattern, CaptureRecord value) {
+        Objects.requireNonNull(button);
+        Objects.requireNonNull(pattern);
+        Objects.requireNonNull(value);
+
+        records[toIndex(button, pattern)] = value;
+    }
+
+    public void forEachRecord(CaptureRecordConsumer action) {
+        Objects.requireNonNull(action);
+
+        for (CaptureButton button : CaptureButton.values()) {
+            for (CapturePattern pattern : CapturePattern.values()) {
+                CaptureRecord record = records[toIndex(button, pattern)];
+                if (record != null) {
+                    action.accept(button, pattern, record);
+                }
+            }
+        }
     }
 
     public boolean isAnalyzed() {
         return analyzed;
     }
 
-    public void setAnalyzed(boolean value) {
-        analyzed = value;
+    public void setAnalyzed(boolean analyzed) {
+        this.analyzed = analyzed;
     }
 
-    public boolean isSongRecordEmpty() {
-        return songRecordTable.isEmpty();
-    }
-
-    public void clearSongRecord() {
-        songRecordTable.clear();
-    }
-
-    public SongRecord getSongRecord(RecordButton button, RecordPattern pattern) {
-        return songRecordTable.get(button, pattern);
-    }
-
-    public void setSongRecord(RecordButton button, RecordPattern pattern, SongRecord value) {
-        songRecordTable.put(button, pattern, value);
-    }
-
-    public Stream<Cell> songRecordStream() {
-        return songRecordTable.cellSet().stream().map(Cell::fromTableCell);
-    }
-
-    public record Cell(RecordButton button, RecordPattern pattern, SongRecord songRecord) {
-        public static Cell fromTableCell(Table.Cell<RecordButton, RecordPattern, SongRecord> cell) {
-            return new Cell(cell.getRowKey(), cell.getColumnKey(), cell.getValue());
-        }
+    @FunctionalInterface
+    public interface CaptureRecordConsumer {
+        void accept(CaptureButton button, CapturePattern pattern, CaptureRecord record);
     }
 }

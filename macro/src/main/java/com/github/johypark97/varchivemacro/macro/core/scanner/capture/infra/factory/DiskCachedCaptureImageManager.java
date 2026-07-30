@@ -1,6 +1,6 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.captureimage.infra.repository;
+package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.factory;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureimage.domain.repository.CaptureImageRepository;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.model.DiskCachedCaptureImage;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.DirectoryNotEmptyException;
@@ -11,24 +11,33 @@ import java.nio.file.NotDirectoryException;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.time.ZonedDateTime;
+import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 import javax.imageio.ImageIO;
 
-public class DiskCaptureImageRepository implements CaptureImageRepository {
+public class DiskCachedCaptureImageManager {
     private static final String IMAGE_FORMAT = "png";
     private static final String MARKER_FILENAME = ".vamacro";
 
     private final Path cacheDirectoryPath;
 
-    public DiskCaptureImageRepository(Path cacheDirectoryPath) throws IOException {
-        validate(cacheDirectoryPath);
-        prepare(cacheDirectoryPath);
+    public DiskCachedCaptureImageManager(Path cacheDirectoryPath) throws IOException {
+        Objects.requireNonNull(cacheDirectoryPath);
+
+        checkDirectoryPath(cacheDirectoryPath);
+        prepareDirectoryPath(cacheDirectoryPath);
 
         this.cacheDirectoryPath = cacheDirectoryPath;
     }
 
-    public static void validate(Path cacheDirectoryPath) throws IOException {
+    public static void isDirectoryPathValid(Path cacheDirectoryPath) throws IOException {
+        Objects.requireNonNull(cacheDirectoryPath);
+
+        checkDirectoryPath(cacheDirectoryPath);
+    }
+
+    private static void checkDirectoryPath(Path cacheDirectoryPath) throws IOException {
         if (!Files.exists(cacheDirectoryPath)) {
             return;
         }
@@ -46,7 +55,7 @@ public class DiskCaptureImageRepository implements CaptureImageRepository {
         }
     }
 
-    private static void prepare(Path cacheDirectoryPath) throws IOException {
+    private static void prepareDirectoryPath(Path cacheDirectoryPath) throws IOException {
         Path markerFilePath = createMarkerFilePath(cacheDirectoryPath);
 
         if (!Files.exists(cacheDirectoryPath)) {
@@ -72,61 +81,58 @@ public class DiskCaptureImageRepository implements CaptureImageRepository {
 
     private static void createMarkerFile(Path markerFilePath) throws IOException {
         // write the present time to prevent being deleted by the empty file automatic deletion
-        Files.writeString(markerFilePath,
-                ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString());
+        Files.writeString(
+                markerFilePath,
+                OffsetDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString());
     }
 
-    protected Path createImageFilePath(int id) {
-        return cacheDirectoryPath.resolve(String.format("%04d.%s", id, IMAGE_FORMAT));
-    }
-
-    @Override
     public boolean isEmpty() throws IOException {
         Path markerFilepath = createMarkerFilePath(cacheDirectoryPath);
 
-        try (DirectoryStream<Path> stream = Files.newDirectoryStream(cacheDirectoryPath,
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(
+                cacheDirectoryPath,
                 entry -> !entry.equals(markerFilepath))) {
             return !stream.iterator().hasNext();
         }
     }
 
-    @Override
     public void deleteAll() throws IOException {
         Path markerFilePath = createMarkerFilePath(cacheDirectoryPath);
 
-        Files.walkFileTree(cacheDirectoryPath, new SimpleFileVisitor<>() {
-            @Override
-            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs)
-                    throws IOException {
-                if (!file.equals(markerFilePath)) {
-                    Files.delete(file);
-                }
+        Files.walkFileTree(
+                cacheDirectoryPath, new SimpleFileVisitor<>() {
+                    @Override
+                    public FileVisitResult visitFile(Path file, BasicFileAttributes attrs)
+                            throws IOException {
+                        if (!file.equals(markerFilePath)) {
+                            Files.delete(file);
+                        }
 
-                return FileVisitResult.CONTINUE;
-            }
+                        return FileVisitResult.CONTINUE;
+                    }
 
-            @Override
-            public FileVisitResult postVisitDirectory(Path dir, IOException exc)
-                    throws IOException {
-                if (!dir.equals(cacheDirectoryPath)) {
-                    Files.delete(dir);
-                }
+                    @Override
+                    public FileVisitResult postVisitDirectory(Path dir, IOException exc)
+                            throws IOException {
+                        if (!dir.equals(cacheDirectoryPath)) {
+                            Files.delete(dir);
+                        }
 
-                return FileVisitResult.CONTINUE;
-            }
-        });
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
     }
 
-    @Override
-    public void save(int id, BufferedImage image) throws IOException {
+    public DiskCachedCaptureImage create(int id, BufferedImage image) throws IOException {
         Path path = createImageFilePath(id);
 
         Files.deleteIfExists(path);
         ImageIO.write(image, IMAGE_FORMAT, path.toFile());
+
+        return new DiskCachedCaptureImage(path);
     }
 
-    @Override
-    public BufferedImage findById(int id) throws IOException {
-        return ImageIO.read(createImageFilePath(id).toFile());
+    protected Path createImageFilePath(int id) {
+        return cacheDirectoryPath.resolve(String.format("%04d.%s", id, IMAGE_FORMAT));
     }
 }

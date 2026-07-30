@@ -1,17 +1,23 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.repository;
 
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Capture;
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureEntry;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureImage;
 import java.util.List;
+import java.util.Optional;
 
 public interface CaptureRepository {
     boolean isEmpty();
 
     void deleteAll();
 
-    CaptureEntry save(Capture value);
+    void deleteById(int id);
 
-    List<CaptureEntry> findAll();
+    void addAll(Iterable<CaptureImage> iterable);
 
-    CaptureEntry findById(int entryId);
+    Capture add(CaptureImage captureImage);
+
+    List<Capture> findAll();
+
+    Optional<Capture> findById(int id);
+
 }
