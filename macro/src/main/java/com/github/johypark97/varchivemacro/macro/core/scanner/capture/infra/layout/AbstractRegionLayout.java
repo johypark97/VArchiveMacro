@@ -1,11 +1,11 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.impl;
+package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.layout;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.CaptureRegion;
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.Region;
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.RegionButton;
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.RegionPattern;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.layout.RegionLayout;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureButton;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CapturePattern;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Region;
 
-abstract class AbstractCaptureRegion implements CaptureRegion {
+abstract class AbstractRegionLayout implements RegionLayout {
     protected abstract Point getSectionAnchor();
 
     protected abstract Delta getNextSection();
@@ -18,7 +18,7 @@ abstract class AbstractCaptureRegion implements CaptureRegion {
 
     protected abstract Region getComboMarkRegion();
 
-    private Point getAnchor(Section section, RegionButton button, RegionPattern pattern) {
+    private Point getAnchor(Section section, CaptureButton button, CapturePattern pattern) {
         Point anchor = getSectionAnchor();
         Delta nextSection = getNextSection();
         Delta nextButton = getNextButton();
@@ -38,13 +38,13 @@ abstract class AbstractCaptureRegion implements CaptureRegion {
     }
 
     @Override
-    public Region getRate(RegionButton button, RegionPattern pattern) {
+    public Region getRate(CaptureButton button, CapturePattern pattern) {
         Point p = getAnchor(Section.SCORE, button, pattern);
         return getRateRegion().move(p.x, p.y);
     }
 
     @Override
-    public Region getMaxCombo(RegionButton button, RegionPattern pattern) {
+    public Region getMaxCombo(CaptureButton button, CapturePattern pattern) {
         Point p = getAnchor(Section.COMBO, button, pattern);
         return getComboMarkRegion().move(p.x, p.y);
     }

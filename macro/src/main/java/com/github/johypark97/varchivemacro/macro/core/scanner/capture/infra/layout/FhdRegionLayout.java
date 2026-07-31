@@ -1,9 +1,9 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.impl;
+package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.layout;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.Region;
-import com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model.Resolution;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Region;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Resolution;
 
-public class CaptureRegionFHD extends AbstractCaptureRegion {
+public class FhdRegionLayout extends AbstractRegionLayout {
     private static final Resolution RESOLUTION = new Resolution(1920, 1080);
 
     private static final Region TITLE = new Region(612, 284, 800, 46);

@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.captureregion.model;
+package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model;
 
 public record Region(int x, int y, int width, int height) {
     public Region move(int dx, int dy) {

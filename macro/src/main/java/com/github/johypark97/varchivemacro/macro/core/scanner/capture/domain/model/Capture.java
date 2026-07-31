@@ -6,8 +6,8 @@ import java.util.Optional;
 public class Capture {
     private final int id;
     private final CaptureImage captureImage;
-    private CaptureRegion<String> title;
-    private final CaptureRecord[] records = new CaptureRecord[16];
+    private RegionData<String> title;
+    private final Record[] records = new Record[16];
     private boolean analyzed;
 
     public Capture(int id, CaptureImage captureImage) {
@@ -27,22 +27,22 @@ public class Capture {
         return captureImage;
     }
 
-    public Optional<CaptureRegion<String>> getTitle() {
+    public Optional<RegionData<String>> getTitle() {
         return Optional.ofNullable(title);
     }
 
-    public void setTitle(CaptureRegion<String> title) {
+    public void setTitle(RegionData<String> title) {
         this.title = Objects.requireNonNull(title);
     }
 
-    public Optional<CaptureRecord> getRecord(CaptureButton button, CapturePattern pattern) {
+    public Optional<Record> getRecord(CaptureButton button, CapturePattern pattern) {
         Objects.requireNonNull(button);
         Objects.requireNonNull(pattern);
 
         return Optional.ofNullable(records[toIndex(button, pattern)]);
     }
 
-    public void setRecord(CaptureButton button, CapturePattern pattern, CaptureRecord value) {
+    public void setRecord(CaptureButton button, CapturePattern pattern, Record value) {
         Objects.requireNonNull(button);
         Objects.requireNonNull(pattern);
         Objects.requireNonNull(value);
@@ -55,7 +55,7 @@ public class Capture {
 
         for (CaptureButton button : CaptureButton.values()) {
             for (CapturePattern pattern : CapturePattern.values()) {
-                CaptureRecord record = records[toIndex(button, pattern)];
+                Record record = records[toIndex(button, pattern)];
                 if (record != null) {
                     action.accept(button, pattern, record);
                 }
@@ -73,6 +73,6 @@ public class Capture {
 
     @FunctionalInterface
     public interface CaptureRecordConsumer {
-        void accept(CaptureButton button, CapturePattern pattern, CaptureRecord record);
+        void accept(CaptureButton button, CapturePattern pattern, Record record);
     }
 }
