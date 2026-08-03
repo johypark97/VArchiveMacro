@@ -11,6 +11,8 @@ public interface SongRepository {
 
     void deleteAll();
 
+    void save(Song song);
+
     void saveAll(List<Song> songList);
 
     Song findSongById(int songId);

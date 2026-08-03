@@ -47,9 +47,15 @@ public class SqliteSongStorage implements SongStorage {
                 while (resultSet.next()) {
                     String name = resultSet.getString("name");
                     int priority = resultSet.getInt("priority");
-                    String category = resultSet.getString("category");
+                    String categoryName = resultSet.getString("category");
 
-                    packMap.put(name, new Pack(name, priority, categoryMap.get(category)));
+                    Category category = categoryMap.get(categoryName);
+                    if (category == null) {
+                        throw new IllegalStateException(
+                                "Category not found: " + categoryName + " (pack: " + name + ")");
+                    }
+
+                    packMap.put(name, new Pack(name, priority, category));
                 }
             }
 
@@ -60,9 +66,15 @@ public class SqliteSongStorage implements SongStorage {
                     String title = resultSet.getString("title");
                     String composer = resultSet.getString("composer");
                     int priority = resultSet.getInt("priority");
-                    String pack = resultSet.getString("pack");
+                    String packName = resultSet.getString("pack");
 
-                    songList.add(new Song(id, title, composer, priority, packMap.get(pack)));
+                    Pack pack = packMap.get(packName);
+                    if (pack == null) {
+                        throw new IllegalStateException(
+                                "Pack not found: " + packName + " (songId: " + id + ")");
+                    }
+
+                    songList.add(new Song(id, title, composer, priority, pack));
                 }
             }
         }

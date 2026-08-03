@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.title.utility;
+package com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.utility;
 
 import com.google.common.base.CharMatcher;
 

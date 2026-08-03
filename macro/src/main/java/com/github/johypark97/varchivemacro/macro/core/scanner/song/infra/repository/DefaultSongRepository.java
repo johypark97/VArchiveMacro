@@ -14,13 +14,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class DefaultSongRepository implements SongRepository {
-    // name - category
-    private final Map<String, Category> categoryMap = new HashMap<>();
-
-    // name - pack
-    private final Map<String, Pack> packMap = new HashMap<>();
-
-    // id - song
     private final Map<Integer, Song> songMap = new HashMap<>();
 
     @Override
@@ -30,18 +23,17 @@ public class DefaultSongRepository implements SongRepository {
 
     @Override
     public void deleteAll() {
-        categoryMap.clear();
-        packMap.clear();
         songMap.clear();
     }
 
     @Override
+    public void save(Song song) {
+        songMap.put(song.songId(), song);
+    }
+
+    @Override
     public void saveAll(List<Song> songList) {
-        songList.forEach(song -> {
-            categoryMap.putIfAbsent(song.pack().category().name(), song.pack().category());
-            packMap.putIfAbsent(song.pack().name(), song.pack());
-            songMap.putIfAbsent(song.songId(), song);
-        });
+        songList.forEach(this::save);
     }
 
     @Override
@@ -56,22 +48,19 @@ public class DefaultSongRepository implements SongRepository {
 
     @Override
     public List<Pack> findAllPack() {
-        return packMap.values().stream().sorted(Pack::compareTo).toList();
+        return songMap.values().stream().map(Song::pack).distinct().sorted().toList();
     }
 
     @Override
     public List<Category> findAllCategory() {
-        return categoryMap.values().stream().sorted(Category::compareTo).toList();
+        return songMap.values().stream().map(x -> x.pack().category()).distinct().sorted().toList();
     }
 
     @Override
     public Map<Pack, List<Song>> groupSongByPack() {
         Map<Pack, List<Song>> map = new LinkedHashMap<>();
 
-        packMap.values()
-                .stream()
-                .sorted(Pack::compareTo)
-                .forEach(x -> map.put(x, new ArrayList<>()));
+        findAllPack().forEach(x -> map.put(x, new ArrayList<>()));
 
         songMap.values()
                 .stream()
@@ -85,10 +74,7 @@ public class DefaultSongRepository implements SongRepository {
     public Map<Category, List<Song>> groupSongByCategory() {
         Map<Category, List<Song>> map = new LinkedHashMap<>();
 
-        categoryMap.values()
-                .stream()
-                .sorted(Category::compareTo)
-                .forEach(x -> map.put(x, new ArrayList<>()));
+        findAllCategory().forEach(x -> map.put(x, new ArrayList<>()));
 
         songMap.values()
                 .stream()

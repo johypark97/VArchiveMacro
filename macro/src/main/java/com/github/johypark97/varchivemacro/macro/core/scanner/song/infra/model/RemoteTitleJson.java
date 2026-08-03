@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.title.model;
+package com.github.johypark97.varchivemacro.macro.core.scanner.song.infra.model;
 
 import com.google.gson.annotations.Expose;
 
