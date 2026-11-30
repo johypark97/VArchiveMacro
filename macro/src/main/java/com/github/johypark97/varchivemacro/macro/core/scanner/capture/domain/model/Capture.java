@@ -3,24 +3,30 @@ package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.mo
 import java.util.Objects;
 import java.util.Optional;
 
-public class Capture {
-    private final int id;
+public final class Capture {
+    private final int captureId;
     private final CaptureImage captureImage;
-    private RegionData<String> title;
-    private final Record[] records = new Record[16];
-    private boolean analyzed;
+    private final RegionData<String> title;
+    private final CaptureRecords records;
 
-    public Capture(int id, CaptureImage captureImage) {
-        this.id = id;
+    public Capture(int captureId, CaptureImage captureImage) {
+        this(captureId, captureImage, null, null);
+    }
+
+    private Capture(
+            int captureId,
+            CaptureImage captureImage,
+            RegionData<String> title,
+            CaptureRecords records
+    ) {
+        this.captureId = captureId;
         this.captureImage = Objects.requireNonNull(captureImage);
+        this.title = title;
+        this.records = records;
     }
 
-    private static int toIndex(CaptureButton button, CapturePattern pattern) {
-        return (button.getWeight() << 2) + pattern.getWeight();
-    }
-
-    public int getId() {
-        return id;
+    public int getCaptureId() {
+        return captureId;
     }
 
     public CaptureImage getCaptureImage() {
@@ -31,48 +37,19 @@ public class Capture {
         return Optional.ofNullable(title);
     }
 
-    public void setTitle(RegionData<String> title) {
-        this.title = Objects.requireNonNull(title);
+    public Optional<CaptureRecords> getRecords() {
+        return Optional.ofNullable(records);
     }
 
-    public Optional<Record> getRecord(CaptureButton button, CapturePattern pattern) {
-        Objects.requireNonNull(button);
-        Objects.requireNonNull(pattern);
-
-        return Optional.ofNullable(records[toIndex(button, pattern)]);
+    public Capture withTitle(RegionData<String> title) {
+        return new Capture(captureId, captureImage, Objects.requireNonNull(title), records);
     }
 
-    public void setRecord(CaptureButton button, CapturePattern pattern, Record value) {
-        Objects.requireNonNull(button);
-        Objects.requireNonNull(pattern);
-        Objects.requireNonNull(value);
-
-        records[toIndex(button, pattern)] = value;
-    }
-
-    public void forEachRecord(CaptureRecordConsumer action) {
-        Objects.requireNonNull(action);
-
-        for (CaptureButton button : CaptureButton.values()) {
-            for (CapturePattern pattern : CapturePattern.values()) {
-                Record record = records[toIndex(button, pattern)];
-                if (record != null) {
-                    action.accept(button, pattern, record);
-                }
-            }
-        }
+    public Capture withRecords(CaptureRecords records) {
+        return new Capture(captureId, captureImage, title, Objects.requireNonNull(records));
     }
 
     public boolean isAnalyzed() {
-        return analyzed;
-    }
-
-    public void setAnalyzed(boolean analyzed) {
-        this.analyzed = analyzed;
-    }
-
-    @FunctionalInterface
-    public interface CaptureRecordConsumer {
-        void accept(CaptureButton button, CapturePattern pattern, Record record);
+        return records != null;
     }
 }

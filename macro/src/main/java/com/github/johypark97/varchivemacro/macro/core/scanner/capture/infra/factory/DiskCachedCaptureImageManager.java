@@ -1,7 +1,7 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.factory;
 
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.model.DiskCachedCaptureImage;
-import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
 import java.io.IOException;
 import java.nio.file.DirectoryNotEmptyException;
 import java.nio.file.DirectoryStream;
@@ -114,6 +114,10 @@ public class DiskCachedCaptureImageManager {
                     @Override
                     public FileVisitResult postVisitDirectory(Path dir, IOException exc)
                             throws IOException {
+                        if (exc != null) {
+                            throw exc;
+                        }
+
                         if (!dir.equals(cacheDirectoryPath)) {
                             Files.delete(dir);
                         }
@@ -123,7 +127,7 @@ public class DiskCachedCaptureImageManager {
                 });
     }
 
-    public DiskCachedCaptureImage create(int id, BufferedImage image) throws IOException {
+    public DiskCachedCaptureImage create(int id, RenderedImage image) throws IOException {
         Path path = createImageFilePath(id);
 
         Files.deleteIfExists(path);

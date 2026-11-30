@@ -1,7 +1,7 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.model;
 
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureImage;
-import java.awt.image.BufferedImage;
+import java.awt.image.RenderedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
@@ -16,7 +16,7 @@ public class DiskCachedCaptureImage implements CaptureImage {
     }
 
     @Override
-    public BufferedImage get() {
+    public RenderedImage get() {
         try {
             return ImageIO.read(path.toFile());
         } catch (IOException e) {

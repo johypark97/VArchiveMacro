@@ -3,6 +3,10 @@ package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.mo
 import java.util.Objects;
 import java.util.Optional;
 
+/**
+ * Region and optional data. The data is retained by reference and must be immutable for the entire
+ * value to be immutable.
+ */
 public record RegionData<T>(Region region, Optional<T> data) {
     public RegionData {
         Objects.requireNonNull(region);
