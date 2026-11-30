@@ -3,41 +3,44 @@ package com.github.johypark97.varchivemacro.macro.core.scanner.record.app;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecordTable;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.repository.SongRecordRepository;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public class SongRecordService implements SongRecordRepository {
+public class SongRecordService {
+    private static final Logger log = LoggerFactory.getLogger(SongRecordService.class);
+
     private final SongRecordRepository songRecordRepository;
 
     public SongRecordService(SongRecordRepository songRecordRepository) {
         this.songRecordRepository = songRecordRepository;
     }
 
-    @Override
-    public boolean isEmpty() {
-        return songRecordRepository.isEmpty();
+    public boolean hasRecordTables() {
+        return !songRecordRepository.isEmpty();
     }
 
-    @Override
-    public void deleteAll() {
+    public void clearAllRecordTables() {
         songRecordRepository.deleteAll();
     }
 
-    @Override
-    public void save(SongRecordTable value) {
-        songRecordRepository.save(value);
+    public void upsertRecordTable(SongRecordTable recordTable) {
+        songRecordRepository.save(recordTable);
     }
 
-    @Override
-    public void saveAll(List<SongRecordTable> value) {
-        songRecordRepository.saveAll(value);
+    public void upsertRecordTables(Iterable<SongRecordTable> recordTables) {
+        songRecordRepository.saveAll(recordTables);
     }
 
-    @Override
-    public SongRecordTable findById(int songId) {
-        return songRecordRepository.findById(songId);
+    public SongRecordTable getRecordTable(int songId) {
+        return songRecordRepository.findById(songId).orElseGet(() -> {
+            log.info(
+                    "No song record table found for song ID {}. Returning an empty table.",
+                    songId);
+            return new SongRecordTable(songId);
+        });
     }
 
-    @Override
-    public List<SongRecordTable> findAll() {
+    public List<SongRecordTable> listRecordTables() {
         return songRecordRepository.findAll();
     }
 }

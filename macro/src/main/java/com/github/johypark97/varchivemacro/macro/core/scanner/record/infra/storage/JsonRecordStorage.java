@@ -10,6 +10,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -26,42 +27,44 @@ public class JsonRecordStorage implements RecordStorage {
 
     @Override
     public List<SongRecordTable> load() throws IOException {
-        List<RecordJson> recordJsonList;
+        List<RecordJson> records;
         try (BufferedReader reader = Files.newBufferedReader(recordFilePath)) {
-            recordJsonList = gson.fromJson(reader, new RecordJson.GsonListTypeToken());
+            records = gson.fromJson(reader, new RecordJson.GsonListTypeToken());
         }
 
-        Map<Integer, SongRecordTable> recordTableMap = new HashMap<>();
-
-        recordJsonList.forEach(record -> {
-            SongRecordTable table =
-                    recordTableMap.computeIfAbsent(record.id(), SongRecordTable::new);
-
-            table.setSongRecord(
+        Map<Integer, List<SongRecordTable.Cell>> cellsBySongId = new HashMap<>();
+        for (RecordJson record : records) {
+            SongRecordTable.Cell cell = new SongRecordTable.Cell(
                     record.button().toDomain(),
                     record.pattern().toDomain(),
                     new SongRecord(record.rate(), record.maxCombo()));
-        });
+            cellsBySongId.computeIfAbsent(record.id(), _ -> new ArrayList<>()).add(cell);
+        }
 
-        return recordTableMap.values().stream().toList();
+        return cellsBySongId.entrySet()
+                .stream()
+                .map(entry -> new SongRecordTable(entry.getKey(), entry.getValue()))
+                .toList();
     }
 
     @Override
-    public void save(List<SongRecordTable> recordTableList) throws IOException {
-        List<RecordJson> recordJsonList = new LinkedList<>();
+    public void save(List<SongRecordTable> recordTables) throws IOException {
+        List<RecordJson> records = new LinkedList<>();
 
-        recordTableList.forEach(table -> table.recordStream().forEach(cell -> {
-            ButtonJson button = ButtonJson.fromDomain(cell.button());
-            PatternJson pattern = PatternJson.fromDomain(cell.pattern());
+        for (SongRecordTable table : recordTables) {
+            table.recordStream().forEach(cell -> {
+                ButtonJson button = ButtonJson.fromDomain(cell.button());
+                PatternJson pattern = PatternJson.fromDomain(cell.pattern());
 
-            recordJsonList.add(new RecordJson(
-                    table.songId,
-                    button,
-                    pattern,
-                    cell.record().rate(),
-                    cell.record().maxCombo()));
-        }));
+                records.add(new RecordJson(
+                        table.getSongId(),
+                        button,
+                        pattern,
+                        cell.record().rate(),
+                        cell.record().maxCombo()));
+            });
+        }
 
-        Files.writeString(recordFilePath, gson.toJson(recordJsonList));
+        Files.writeString(recordFilePath, gson.toJson(records));
     }
 }

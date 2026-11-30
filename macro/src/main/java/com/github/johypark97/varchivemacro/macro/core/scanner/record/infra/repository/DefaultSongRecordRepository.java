@@ -4,38 +4,39 @@ import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.mode
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.repository.SongRecordRepository;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class DefaultSongRecordRepository implements SongRecordRepository {
-    private final Map<Integer, SongRecordTable> recordTableMap = new ConcurrentHashMap<>();
+    private final Map<Integer, SongRecordTable> recordTableBySongId = new ConcurrentHashMap<>();
 
     @Override
     public boolean isEmpty() {
-        return recordTableMap.isEmpty();
+        return recordTableBySongId.isEmpty();
     }
 
     @Override
     public void deleteAll() {
-        recordTableMap.clear();
+        recordTableBySongId.clear();
     }
 
     @Override
-    public void save(SongRecordTable value) {
-        recordTableMap.put(value.songId, value);
+    public void save(SongRecordTable recordTable) {
+        recordTableBySongId.put(recordTable.getSongId(), recordTable);
     }
 
     @Override
-    public void saveAll(List<SongRecordTable> value) {
-        value.forEach(this::save);
+    public void saveAll(Iterable<SongRecordTable> recordTables) {
+        recordTables.forEach(this::save);
     }
 
     @Override
-    public SongRecordTable findById(int songId) {
-        return recordTableMap.computeIfAbsent(songId, SongRecordTable::new);
+    public Optional<SongRecordTable> findById(int songId) {
+        return Optional.ofNullable(recordTableBySongId.get(songId));
     }
 
     @Override
     public List<SongRecordTable> findAll() {
-        return recordTableMap.values().stream().toList();
+        return recordTableBySongId.values().stream().toList();
     }
 }

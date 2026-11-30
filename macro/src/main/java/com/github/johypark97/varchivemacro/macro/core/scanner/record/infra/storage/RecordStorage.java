@@ -7,5 +7,5 @@ import java.util.List;
 public interface RecordStorage {
     List<SongRecordTable> load() throws IOException;
 
-    void save(List<SongRecordTable> recordTableList) throws IOException;
+    void save(List<SongRecordTable> recordTables) throws IOException;
 }
