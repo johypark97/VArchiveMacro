@@ -1,9 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.storage;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecord;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecordTable;
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.model.ButtonJson;
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.model.PatternJson;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.model.RecordJson;
 import com.google.gson.Gson;
 import java.io.BufferedReader;
@@ -33,11 +30,9 @@ public class JsonRecordStorage implements RecordStorage {
         }
 
         Map<Integer, List<SongRecordTable.Cell>> cellsBySongId = new HashMap<>();
+
         for (RecordJson record : records) {
-            SongRecordTable.Cell cell = new SongRecordTable.Cell(
-                    record.button().toDomain(),
-                    record.pattern().toDomain(),
-                    new SongRecord(record.rate(), record.maxCombo()));
+            SongRecordTable.Cell cell = RecordJsonMapper.to(record);
             cellsBySongId.computeIfAbsent(record.id(), _ -> new ArrayList<>()).add(cell);
         }
 
@@ -52,17 +47,8 @@ public class JsonRecordStorage implements RecordStorage {
         List<RecordJson> records = new LinkedList<>();
 
         for (SongRecordTable table : recordTables) {
-            table.recordStream().forEach(cell -> {
-                ButtonJson button = ButtonJson.fromDomain(cell.button());
-                PatternJson pattern = PatternJson.fromDomain(cell.pattern());
-
-                records.add(new RecordJson(
-                        table.getSongId(),
-                        button,
-                        pattern,
-                        cell.record().rate(),
-                        cell.record().maxCombo()));
-            });
+            table.recordStream()
+                    .forEach(cell -> records.add(RecordJsonMapper.from(table.getSongId(), cell)));
         }
 
         Files.writeString(recordFilePath, gson.toJson(records));

@@ -3,7 +3,7 @@ package com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.mod
 import java.util.Objects;
 import java.util.stream.Stream;
 
-public class SongRecordTable {
+public final class SongRecordTable {
     private static final RecordButton[] BUTTONS = RecordButton.values();
     private static final RecordPattern[] PATTERNS = RecordPattern.values();
     private static final int RECORD_COUNT = BUTTONS.length * PATTERNS.length;
@@ -17,6 +17,7 @@ public class SongRecordTable {
 
     public SongRecordTable(int songId, Iterable<Cell> cells) {
         SongRecord[] records = new SongRecord[RECORD_COUNT];
+
         for (Cell cell : cells) {
             records[indexOf(cell.button(), cell.pattern())] = Objects.requireNonNull(cell.record());
         }
