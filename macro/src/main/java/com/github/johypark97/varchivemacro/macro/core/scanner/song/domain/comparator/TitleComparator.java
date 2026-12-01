@@ -3,6 +3,7 @@ package com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.compa
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Comparator;
+import java.util.Objects;
 
 public class TitleComparator implements Comparator<String>, Serializable {
     @Serial
@@ -81,28 +82,24 @@ public class TitleComparator implements Comparator<String>, Serializable {
         }
     }
 
-
     private static class Pointer {
         private final String s;
         private final int l;
         private int i;
 
         public Pointer(String str) {
-            if (str == null) {
-                throw new NullPointerException();
-            }
-
-            s = str;
+            s = Objects.requireNonNull(str);
             l = str.length();
         }
 
         public int next() {
             while (i < l) {
-                int value = s.codePointAt(i++);
+                int value = s.codePointAt(i);
+                i++;
+
                 switch (value) {
-                    case 0x27: // Apostrophe (')
-                    case 0x2D: // Hyphen-minus (-)
-                        break; // continue;
+                    case 0x27, 0x2D: // Apostrophe (') and hyphen-minus (-)
+                        break;
                     default:
                         return isLowerCase(value) ? toUpperCase(value) : value;
                 }

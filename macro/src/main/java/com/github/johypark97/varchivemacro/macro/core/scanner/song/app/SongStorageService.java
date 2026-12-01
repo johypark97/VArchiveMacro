@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class SongStorageService {
-    private static final Logger LOGGER = LoggerFactory.getLogger(SongStorageService.class);
+    private static final Logger log = LoggerFactory.getLogger(SongStorageService.class);
 
     private final SongRepository songRepository;
     private final SongStorage songStorage;
@@ -41,7 +41,7 @@ public class SongStorageService {
     ) {
         targetSongIdSet.stream()
                 .filter(x -> !songIdSet.contains(x))
-                .forEach(x -> LOGGER.warn("Orphan {} entry: songId={}", name, x));
+                .forEach(x -> log.warn("Orphan {} entry: songId={}", name, x));
     }
 
     public void load() throws IOException, SQLException {
@@ -49,18 +49,18 @@ public class SongStorageService {
         TitleData titleData = titleStorage.load();
 
         Set<Integer> songIdSet = songList.stream().map(Song::songId).collect(Collectors.toSet());
-        warnOrphanSongId("clipped title", titleData.clippedTitleMap().keySet(), songIdSet);
-        warnOrphanSongId("remote title", titleData.remoteTitleMap().keySet(), songIdSet);
 
-        List<Song> mergedSongList =
-                songList.stream().map(x -> x.withTitles(
-                        titleData.clippedTitleMap().getOrDefault(x.songId(), x.title()),
-                        titleData.remoteTitleMap().getOrDefault(x.songId(), x.title()))).toList();
+        warnOrphanSongId("clipped title", titleData.clippedTitleBySongId().keySet(), songIdSet);
+        warnOrphanSongId("remote title", titleData.remoteTitleBySongId().keySet(), songIdSet);
+
+        List<Song> mergedSongList = songList.stream().map(x -> x.withTitles(
+                titleData.clippedTitleBySongId().getOrDefault(x.songId(), x.title()),
+                titleData.remoteTitleBySongId().getOrDefault(x.songId(), x.title()))).toList();
 
         songRepository.deleteAll();
         titleRemapRepository.deleteAll();
 
         songRepository.saveAll(mergedSongList);
-        titleRemapRepository.saveAll(titleData.titleRemapList());
+        titleRemapRepository.saveAll(titleData.titleRemaps());
     }
 }

@@ -5,6 +5,7 @@ import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Song;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public interface SongRepository {
     boolean isEmpty();
@@ -13,19 +14,26 @@ public interface SongRepository {
 
     void save(Song song);
 
-    void saveAll(List<Song> songList);
+    void saveAll(List<Song> songs);
 
-    Song findSongById(int songId);
+    Optional<Song> findSongById(int songId);
 
-    List<Song> findAllSong();
+    List<Song> findAllSongs();
 
-    List<Pack> findAllPack();
+    List<Pack> findAllPacks();
 
-    List<Category> findAllCategory();
+    List<Category> findAllCategories();
 
-    Map<Pack, List<Song>> groupSongByPack();
+    /**
+     * Returns an unmodifiable map in pack order with unmodifiable song lists in song pack order.
+     */
+    Map<Pack, List<Song>> groupSongsByPack();
 
-    Map<Category, List<Song>> groupSongByCategory();
+    /**
+     * Returns an unmodifiable map in category order with unmodifiable song lists in song pack
+     * order.
+     */
+    Map<Category, List<Song>> groupSongsByCategory();
 
-    List<Song> filterSongByDuplicateTitle();
+    List<Song> findSongsWithDuplicateTitles();
 }

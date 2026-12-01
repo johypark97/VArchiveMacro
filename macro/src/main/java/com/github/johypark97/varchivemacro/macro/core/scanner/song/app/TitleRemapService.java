@@ -10,6 +10,6 @@ public class TitleRemapService {
     }
 
     public String remapScannedTitle(String value) {
-        return titleRemapRepository.findTitleByScannedTitle(value).orElse(value);
+        return titleRemapRepository.findRemappedTitle(value).orElse(value);
     }
 }

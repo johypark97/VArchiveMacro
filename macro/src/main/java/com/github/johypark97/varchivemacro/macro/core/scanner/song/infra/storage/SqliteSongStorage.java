@@ -23,43 +23,41 @@ public class SqliteSongStorage implements SongStorage {
 
     @Override
     public List<Song> load() throws SQLException {
-        List<Song> songList = new LinkedList<>();
-
         SQLiteConfig config = new SQLiteConfig();
         config.setReadOnly(true);
 
         try (Connection connection = config.createConnection(connectionUrl);
                 Statement statement = connection.createStatement()) {
             // query category
-            Map<String, Category> categoryMap = new HashMap<>(); // name - category
+            Map<String, Category> categoryByName = new HashMap<>();
             try (ResultSet resultSet = statement.executeQuery("SELECT * FROM Category")) {
                 while (resultSet.next()) {
                     String name = resultSet.getString("name");
                     int priority = resultSet.getInt("priority");
 
-                    categoryMap.put(name, new Category(name, priority));
+                    categoryByName.put(name, new Category(name, priority));
                 }
             }
 
             // query pack
-            Map<String, Pack> packMap = new HashMap<>(); // name - pack
+            Map<String, Pack> packByName = new HashMap<>();
             try (ResultSet resultSet = statement.executeQuery("SELECT * FROM Pack")) {
                 while (resultSet.next()) {
                     String name = resultSet.getString("name");
                     int priority = resultSet.getInt("priority");
                     String categoryName = resultSet.getString("category");
 
-                    Category category = categoryMap.get(categoryName);
+                    Category category = categoryByName.get(categoryName);
                     if (category == null) {
-                        throw new IllegalStateException(
-                                "Category not found: " + categoryName + " (pack: " + name + ")");
+                        throw SongStorageErrorCode.CATEGORY_NOT_FOUND.exception(categoryName, name);
                     }
 
-                    packMap.put(name, new Pack(name, priority, category));
+                    packByName.put(name, new Pack(name, priority, category));
                 }
             }
 
             // query song
+            List<Song> songList = new LinkedList<>();
             try (ResultSet resultSet = statement.executeQuery("SELECT * FROM SongView")) {
                 while (resultSet.next()) {
                     int id = resultSet.getInt("id");
@@ -68,17 +66,16 @@ public class SqliteSongStorage implements SongStorage {
                     int priority = resultSet.getInt("priority");
                     String packName = resultSet.getString("pack");
 
-                    Pack pack = packMap.get(packName);
+                    Pack pack = packByName.get(packName);
                     if (pack == null) {
-                        throw new IllegalStateException(
-                                "Pack not found: " + packName + " (songId: " + id + ")");
+                        throw SongStorageErrorCode.PACK_NOT_FOUND.exception(packName, id);
                     }
 
                     songList.add(new Song(id, title, composer, priority, pack));
                 }
             }
-        }
 
-        return songList;
+            return songList;
+        }
     }
 }

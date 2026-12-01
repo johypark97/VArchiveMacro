@@ -7,86 +7,95 @@ import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Song;
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.repository.SongRepository;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class DefaultSongRepository implements SongRepository {
-    private final Map<Integer, Song> songMap = new HashMap<>();
+    private final Map<Integer, Song> songById = new HashMap<>();
 
     @Override
     public boolean isEmpty() {
-        return songMap.isEmpty();
+        return songById.isEmpty();
     }
 
     @Override
     public void deleteAll() {
-        songMap.clear();
+        songById.clear();
     }
 
     @Override
     public void save(Song song) {
-        songMap.put(song.songId(), song);
+        songById.put(song.songId(), song);
     }
 
     @Override
-    public void saveAll(List<Song> songList) {
-        songList.forEach(this::save);
+    public void saveAll(List<Song> songs) {
+        songs.forEach(this::save);
     }
 
     @Override
-    public Song findSongById(int songId) {
-        return songMap.get(songId);
+    public Optional<Song> findSongById(int songId) {
+        return Optional.ofNullable(songById.get(songId));
     }
 
     @Override
-    public List<Song> findAllSong() {
-        return songMap.values().stream().sorted(new SongTitleComparator()).toList();
+    public List<Song> findAllSongs() {
+        return songById.values().stream().sorted(new SongTitleComparator()).toList();
     }
 
     @Override
-    public List<Pack> findAllPack() {
-        return songMap.values().stream().map(Song::pack).distinct().sorted().toList();
+    public List<Pack> findAllPacks() {
+        return songById.values().stream().map(Song::pack).distinct().sorted().toList();
     }
 
     @Override
-    public List<Category> findAllCategory() {
-        return songMap.values().stream().map(x -> x.pack().category()).distinct().sorted().toList();
+    public List<Category> findAllCategories() {
+        return songById.values()
+                .stream()
+                .map(x -> x.pack().category())
+                .distinct()
+                .sorted()
+                .toList();
     }
 
     @Override
-    public Map<Pack, List<Song>> groupSongByPack() {
-        Map<Pack, List<Song>> map = new LinkedHashMap<>();
+    public Map<Pack, List<Song>> groupSongsByPack() {
+        Map<Pack, List<Song>> songsByPack = new LinkedHashMap<>();
 
-        findAllPack().forEach(x -> map.put(x, new ArrayList<>()));
+        findAllPacks().forEach(x -> songsByPack.put(x, new ArrayList<>()));
 
-        songMap.values()
+        songById.values()
                 .stream()
                 .sorted(new SongPackComparator())
-                .forEach(x -> map.get(x.pack()).add(x));
+                .forEach(x -> songsByPack.get(x.pack()).add(x));
 
-        return map;
+        songsByPack.replaceAll((_, songs) -> List.copyOf(songs));
+        return Collections.unmodifiableMap(songsByPack);
     }
 
     @Override
-    public Map<Category, List<Song>> groupSongByCategory() {
-        Map<Category, List<Song>> map = new LinkedHashMap<>();
+    public Map<Category, List<Song>> groupSongsByCategory() {
+        Map<Category, List<Song>> songsByCategory = new LinkedHashMap<>();
 
-        findAllCategory().forEach(x -> map.put(x, new ArrayList<>()));
+        findAllCategories().forEach(x -> songsByCategory.put(x, new ArrayList<>()));
 
-        songMap.values()
+        songById.values()
                 .stream()
                 .sorted(new SongPackComparator())
-                .forEach(x -> map.get(x.pack().category()).add(x));
+                .forEach(x -> songsByCategory.get(x.pack().category()).add(x));
 
-        return map;
+        songsByCategory.replaceAll((_, songs) -> List.copyOf(songs));
+        return Collections.unmodifiableMap(songsByCategory);
     }
 
     @Override
-    public List<Song> filterSongByDuplicateTitle() {
-        return songMap.values()
+    public List<Song> findSongsWithDuplicateTitles() {
+        return songById.values()
                 .stream()
                 .collect(Collectors.groupingBy(Song::title))
                 .entrySet()

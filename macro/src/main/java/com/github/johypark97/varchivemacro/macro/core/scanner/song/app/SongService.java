@@ -1,5 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.song.app;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.exception.SongErrorCode;
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Category;
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Pack;
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Song;
@@ -14,35 +15,36 @@ public class SongService {
         this.songRepository = songRepository;
     }
 
-    public boolean isEmpty() {
-        return songRepository.isEmpty();
+    public boolean hasSongs() {
+        return !songRepository.isEmpty();
     }
 
-    public Song findSongById(int songId) {
-        return songRepository.findSongById(songId);
+    public Song getSong(int songId) {
+        return songRepository.findSongById(songId)
+                .orElseThrow(() -> SongErrorCode.SONG_NOT_FOUND.exception(songId));
     }
 
-    public List<Song> findAllSong() {
-        return songRepository.findAllSong();
+    public List<Song> listSongs() {
+        return songRepository.findAllSongs();
     }
 
-    public List<Pack> findAllPack() {
-        return songRepository.findAllPack();
+    public List<Pack> listPacks() {
+        return songRepository.findAllPacks();
     }
 
-    public List<Category> findAllCategory() {
-        return songRepository.findAllCategory();
+    public List<Category> listCategories() {
+        return songRepository.findAllCategories();
     }
 
-    public Map<Pack, List<Song>> groupSongByPack() {
-        return songRepository.groupSongByPack();
+    public Map<Pack, List<Song>> songsByPack() {
+        return songRepository.groupSongsByPack();
     }
 
-    public Map<Category, List<Song>> groupSongByCategory() {
-        return songRepository.groupSongByCategory();
+    public Map<Category, List<Song>> songsByCategory() {
+        return songRepository.groupSongsByCategory();
     }
 
-    public List<Song> filterSongByDuplicateTitle() {
-        return songRepository.filterSongByDuplicateTitle();
+    public List<Song> listSongsWithDuplicateTitles() {
+        return songRepository.findSongsWithDuplicateTitles();
     }
 }

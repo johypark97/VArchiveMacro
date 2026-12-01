@@ -8,4 +8,12 @@ public record TitleJson(
         @Expose List<RemappedTitleJson> remap,
         @Expose List<RemoteTitleJson> remoteTitle
 ) {
+    public record ClippedTitleJson(@Expose int id, @Expose String value) {
+    }
+
+    public record RemoteTitleJson(@Expose int id, @Expose String value) {
+    }
+
+    public record RemappedTitleJson(@Expose String to, @Expose List<String> from) {
+    }
 }

@@ -10,21 +10,22 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class DefaultTitleRemapRepository implements TitleRemapRepository {
-    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultTitleRemapRepository.class);
+    private static final Logger log = LoggerFactory.getLogger(DefaultTitleRemapRepository.class);
 
-    private final Map<String, String> titleMap = new HashMap<>();
+    private final Map<String, String> titleByScannedTitle = new HashMap<>();
 
     @Override
     public void deleteAll() {
-        titleMap.clear();
+        titleByScannedTitle.clear();
     }
 
     @Override
     public void save(TitleRemap titleRemap) {
         titleRemap.scannedTitleList().forEach(scannedTitle -> {
-            String existingTitle = titleMap.putIfAbsent(scannedTitle, titleRemap.title());
+            String existingTitle =
+                    titleByScannedTitle.putIfAbsent(scannedTitle, titleRemap.title());
             if (existingTitle != null) {
-                LOGGER.warn(
+                log.warn(
                         "Duplicate scanned title: {} (keeping: {}, ignoring: {})",
                         scannedTitle,
                         existingTitle,
@@ -39,7 +40,7 @@ public class DefaultTitleRemapRepository implements TitleRemapRepository {
     }
 
     @Override
-    public Optional<String> findTitleByScannedTitle(String scannedTitle) {
-        return Optional.ofNullable(titleMap.get(scannedTitle));
+    public Optional<String> findRemappedTitle(String scannedTitle) {
+        return Optional.ofNullable(titleByScannedTitle.get(scannedTitle));
     }
 }

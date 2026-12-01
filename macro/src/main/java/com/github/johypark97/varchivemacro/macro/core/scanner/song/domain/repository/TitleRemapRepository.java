@@ -11,5 +11,5 @@ public interface TitleRemapRepository {
 
     void saveAll(List<TitleRemap> titleRemapList);
 
-    Optional<String> findTitleByScannedTitle(String scannedTitle);
+    Optional<String> findRemappedTitle(String scannedTitle);
 }

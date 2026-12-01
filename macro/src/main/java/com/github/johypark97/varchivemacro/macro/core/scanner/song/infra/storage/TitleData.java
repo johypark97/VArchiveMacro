@@ -5,8 +5,13 @@ import java.util.List;
 import java.util.Map;
 
 public record TitleData(
-        Map<Integer, String> clippedTitleMap,
-        Map<Integer, String> remoteTitleMap,
-        List<TitleRemap> titleRemapList
+        Map<Integer, String> clippedTitleBySongId,
+        Map<Integer, String> remoteTitleBySongId,
+        List<TitleRemap> titleRemaps
 ) {
+    public TitleData {
+        clippedTitleBySongId = Map.copyOf(clippedTitleBySongId);
+        remoteTitleBySongId = Map.copyOf(remoteTitleBySongId);
+        titleRemaps = List.copyOf(titleRemaps);
+    }
 }
