@@ -1,9 +1,9 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.layout;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureButton;
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CapturePattern;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Region;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Resolution;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Button;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Pattern;
 import java.util.Objects;
 
 public class TrainingRegionLayout implements RegionLayout {
@@ -30,12 +30,12 @@ public class TrainingRegionLayout implements RegionLayout {
     }
 
     @Override
-    public Region getRate(CaptureButton button, CapturePattern pattern) {
+    public Region getRate(Button button, Pattern pattern) {
         return regionLayout.getRate(button, pattern);
     }
 
     @Override
-    public Region getMaxCombo(CaptureButton button, CapturePattern pattern) {
+    public Region getMaxCombo(Button button, Pattern pattern) {
         return regionLayout.getMaxCombo(button, pattern);
     }
 }

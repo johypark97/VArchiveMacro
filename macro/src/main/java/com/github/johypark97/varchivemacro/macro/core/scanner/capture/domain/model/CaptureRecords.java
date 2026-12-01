@@ -1,12 +1,14 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Button;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.ButtonPatternIndex;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Pattern;
 import java.util.Objects;
 import java.util.Optional;
 
 public final class CaptureRecords {
-    private static final CaptureButton[] BUTTONS = CaptureButton.values();
-    private static final CapturePattern[] PATTERNS = CapturePattern.values();
-    private static final int RECORD_COUNT = BUTTONS.length * PATTERNS.length;
+    private static final Button[] BUTTONS = Button.values();
+    private static final Pattern[] PATTERNS = Pattern.values();
 
     private final Record[] records;
 
@@ -18,19 +20,15 @@ public final class CaptureRecords {
         return new Builder();
     }
 
-    private static int indexOf(CaptureButton button, CapturePattern pattern) {
-        return button.getWeight() * PATTERNS.length + pattern.getWeight();
-    }
-
-    public Optional<Record> getRecord(CaptureButton button, CapturePattern pattern) {
+    public Optional<Record> getRecord(Button button, Pattern pattern) {
         Objects.requireNonNull(button);
         Objects.requireNonNull(pattern);
 
-        return Optional.ofNullable(records[indexOf(button, pattern)]);
+        return Optional.ofNullable(records[ButtonPatternIndex.indexOf(button, pattern)]);
     }
 
-    public CaptureRecords withRecord(CaptureButton button, CapturePattern pattern, Record record) {
-        int index = indexOf(button, pattern);
+    public CaptureRecords withRecord(Button button, Pattern pattern, Record record) {
+        int index = ButtonPatternIndex.indexOf(button, pattern);
         Objects.requireNonNull(record);
 
         Record[] updatedRecords = records.clone();
@@ -42,9 +40,9 @@ public final class CaptureRecords {
     public void forEachRecords(CaptureRecordConsumer action) {
         Objects.requireNonNull(action);
 
-        for (CaptureButton button : BUTTONS) {
-            for (CapturePattern pattern : PATTERNS) {
-                Record record = records[indexOf(button, pattern)];
+        for (Button button : BUTTONS) {
+            for (Pattern pattern : PATTERNS) {
+                Record record = records[ButtonPatternIndex.indexOf(button, pattern)];
                 if (record != null) {
                     action.accept(button, pattern, record);
                 }
@@ -54,17 +52,17 @@ public final class CaptureRecords {
 
     @FunctionalInterface
     public interface CaptureRecordConsumer {
-        void accept(CaptureButton button, CapturePattern pattern, Record record);
+        void accept(Button button, Pattern pattern, Record record);
     }
 
     public static final class Builder {
-        private final Record[] records = new Record[RECORD_COUNT];
+        private final Record[] records = new Record[ButtonPatternIndex.SLOT_COUNT];
 
         private Builder() {
         }
 
-        public Builder setRecord(CaptureButton button, CapturePattern pattern, Record record) {
-            records[indexOf(button, pattern)] = Objects.requireNonNull(record);
+        public Builder setRecord(Button button, Pattern pattern, Record record) {
+            records[ButtonPatternIndex.indexOf(button, pattern)] = Objects.requireNonNull(record);
             return this;
         }
 

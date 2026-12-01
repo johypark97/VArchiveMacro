@@ -1,7 +1,7 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.storage;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.RecordButton;
-import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.RecordPattern;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Button;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Pattern;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecord;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecordTable;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.model.ButtonJson;
@@ -29,7 +29,7 @@ final class RecordJsonMapper {
                 new SongRecord(record.rate(), record.maxCombo()));
     }
 
-    private static ButtonJson fromButton(RecordButton value) {
+    private static ButtonJson fromButton(Button value) {
         return switch (value) {
             case B4 -> ButtonJson.B4;
             case B5 -> ButtonJson.B5;
@@ -38,16 +38,16 @@ final class RecordJsonMapper {
         };
     }
 
-    private static RecordButton toButton(ButtonJson value) {
+    private static Button toButton(ButtonJson value) {
         return switch (value) {
-            case B4 -> RecordButton.B4;
-            case B5 -> RecordButton.B5;
-            case B6 -> RecordButton.B6;
-            case B8 -> RecordButton.B8;
+            case B4 -> Button.B4;
+            case B5 -> Button.B5;
+            case B6 -> Button.B6;
+            case B8 -> Button.B8;
         };
     }
 
-    private static PatternJson fromPattern(RecordPattern value) {
+    private static PatternJson fromPattern(Pattern value) {
         return switch (value) {
             case NORMAL -> PatternJson.NM;
             case HARD -> PatternJson.HD;
@@ -56,12 +56,12 @@ final class RecordJsonMapper {
         };
     }
 
-    private static RecordPattern toPattern(PatternJson value) {
+    private static Pattern toPattern(PatternJson value) {
         return switch (value) {
-            case NM -> RecordPattern.NORMAL;
-            case HD -> RecordPattern.HARD;
-            case MX -> RecordPattern.MAXIMUM;
-            case SC -> RecordPattern.SC;
+            case NM -> Pattern.NORMAL;
+            case HD -> Pattern.HARD;
+            case MX -> Pattern.MAXIMUM;
+            case SC -> Pattern.SC;
         };
     }
 }

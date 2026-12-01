@@ -1,9 +1,9 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.layout;
 
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.layout.RegionLayout;
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureButton;
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CapturePattern;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Region;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Button;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Pattern;
 
 abstract class AbstractRegionLayout implements RegionLayout {
     protected abstract Point getSectionAnchor();
@@ -18,7 +18,7 @@ abstract class AbstractRegionLayout implements RegionLayout {
 
     protected abstract Region getComboMarkRegion();
 
-    private Point getAnchor(Section section, CaptureButton button, CapturePattern pattern) {
+    private Point getAnchor(Section section, Button button, Pattern pattern) {
         Point anchor = getSectionAnchor();
         Delta nextSection = getNextSection();
         Delta nextButton = getNextButton();
@@ -38,13 +38,13 @@ abstract class AbstractRegionLayout implements RegionLayout {
     }
 
     @Override
-    public Region getRate(CaptureButton button, CapturePattern pattern) {
+    public Region getRate(Button button, Pattern pattern) {
         Point p = getAnchor(Section.SCORE, button, pattern);
         return getRateRegion().move(p.x, p.y);
     }
 
     @Override
-    public Region getMaxCombo(CaptureButton button, CapturePattern pattern) {
+    public Region getMaxCombo(Button button, Pattern pattern) {
         Point p = getAnchor(Section.COMBO, button, pattern);
         return getComboMarkRegion().move(p.x, p.y);
     }

@@ -1,25 +1,28 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Button;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.ButtonPatternIndex;
+import com.github.johypark97.varchivemacro.macro.core.scanner.domain.model.Pattern;
 import java.util.Objects;
 import java.util.stream.Stream;
 
 public final class SongRecordTable {
-    private static final RecordButton[] BUTTONS = RecordButton.values();
-    private static final RecordPattern[] PATTERNS = RecordPattern.values();
-    private static final int RECORD_COUNT = BUTTONS.length * PATTERNS.length;
+    private static final Button[] BUTTONS = Button.values();
+    private static final Pattern[] PATTERNS = Pattern.values();
 
     private final int songId;
     private final SongRecord[] records;
 
     public SongRecordTable(int songId) {
-        this(songId, new SongRecord[RECORD_COUNT]);
+        this(songId, new SongRecord[ButtonPatternIndex.SLOT_COUNT]);
     }
 
     public SongRecordTable(int songId, Iterable<Cell> cells) {
-        SongRecord[] records = new SongRecord[RECORD_COUNT];
+        SongRecord[] records = new SongRecord[ButtonPatternIndex.SLOT_COUNT];
 
         for (Cell cell : cells) {
-            records[indexOf(cell.button(), cell.pattern())] = Objects.requireNonNull(cell.record());
+            int index = ButtonPatternIndex.indexOf(cell.button(), cell.pattern());
+            records[index] = Objects.requireNonNull(cell.record());
         }
 
         this(songId, records);
@@ -30,26 +33,18 @@ public final class SongRecordTable {
         this.records = records;
     }
 
-    private static int indexOf(RecordButton button, RecordPattern pattern) {
-        return button.getWeight() * PATTERNS.length + pattern.getWeight();
-    }
-
     public int getSongId() {
         return songId;
     }
 
-    public SongRecord getRecord(RecordButton button, RecordPattern pattern) {
+    public SongRecord getRecord(Button button, Pattern pattern) {
         return Objects.requireNonNullElse(
-                records[indexOf(button, pattern)],
+                records[ButtonPatternIndex.indexOf(button, pattern)],
                 SongRecord.EMPTY_RECORD);
     }
 
-    public SongRecordTable withRecord(
-            RecordButton button,
-            RecordPattern pattern,
-            SongRecord record
-    ) {
-        int index = indexOf(button, pattern);
+    public SongRecordTable withRecord(Button button, Pattern pattern, SongRecord record) {
+        int index = ButtonPatternIndex.indexOf(button, pattern);
         SongRecord[] updatedRecords = records.clone();
         updatedRecords[index] = Objects.requireNonNull(record);
 
@@ -59,7 +54,7 @@ public final class SongRecordTable {
     public SongRecordTable withRecords(Iterable<Cell> cells) {
         SongRecord[] updatedRecords = records.clone();
         for (Cell cell : cells) {
-            int index = indexOf(cell.button(), cell.pattern());
+            int index = ButtonPatternIndex.indexOf(cell.button(), cell.pattern());
             updatedRecords[index] = Objects.requireNonNull(cell.record());
         }
 
@@ -68,8 +63,8 @@ public final class SongRecordTable {
 
     public Stream<Cell> recordStream() {
         return Stream.of(BUTTONS).mapMulti((button, emit) -> {
-            for (RecordPattern pattern : PATTERNS) {
-                SongRecord record = records[indexOf(button, pattern)];
+            for (Pattern pattern : PATTERNS) {
+                SongRecord record = records[ButtonPatternIndex.indexOf(button, pattern)];
                 if (record != null) {
                     emit.accept(new Cell(button, pattern, record));
                 }
@@ -77,6 +72,6 @@ public final class SongRecordTable {
         });
     }
 
-    public record Cell(RecordButton button, RecordPattern pattern, SongRecord record) {
+    public record Cell(Button button, Pattern pattern, SongRecord record) {
     }
 }
