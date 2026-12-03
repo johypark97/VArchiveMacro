@@ -57,6 +57,13 @@
       ]
     },
     {
+      // id: 26
+      "to": "OnIyforyou",
+      "from": [
+        "Oniyforyou"
+      ]
+    },
+    {
       // id: 42
       "to": "voIdenuit",
       "from": [
@@ -221,7 +228,8 @@
       // id: 568
       "to": "FromHeIItoBreakfast",
       "from": [
-        "FromHeIItoBreakfast!"
+        "FromHeIItoBreakfast!",
+        "FromHeiItoBreakfast"
       ]
     },
     {
