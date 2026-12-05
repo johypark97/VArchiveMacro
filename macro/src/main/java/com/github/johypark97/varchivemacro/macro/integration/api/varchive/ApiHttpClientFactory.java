@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive;
 
 import java.net.http.HttpClient;
 

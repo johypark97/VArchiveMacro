@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api.record.upload;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.upload;
 
 import com.google.gson.annotations.Expose;
 

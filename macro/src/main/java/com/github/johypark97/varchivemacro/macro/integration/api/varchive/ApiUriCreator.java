@@ -1,6 +1,6 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.Button;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.Button;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;

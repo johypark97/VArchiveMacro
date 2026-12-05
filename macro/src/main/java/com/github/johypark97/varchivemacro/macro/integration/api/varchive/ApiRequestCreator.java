@@ -1,7 +1,7 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.account.Account;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.Button;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.account.Account;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.Button;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.util.Objects;

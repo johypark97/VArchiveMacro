@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api.exception;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.exception;
 
 import java.io.Serial;
 

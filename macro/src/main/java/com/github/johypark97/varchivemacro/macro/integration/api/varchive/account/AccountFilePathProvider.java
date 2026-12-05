@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api.account;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.account;
 
 import java.nio.file.Path;
 import java.util.Objects;

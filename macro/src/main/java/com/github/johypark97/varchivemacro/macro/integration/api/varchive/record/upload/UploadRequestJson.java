@@ -1,7 +1,7 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api.record.upload;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.upload;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.Button;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.Pattern;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.Button;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.Pattern;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import java.util.Objects;

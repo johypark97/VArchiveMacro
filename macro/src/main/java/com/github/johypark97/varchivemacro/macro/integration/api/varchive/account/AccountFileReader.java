@@ -1,6 +1,6 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api.account;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.account;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.exception.InvalidAccountFileException;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.exception.InvalidAccountFileException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Objects;

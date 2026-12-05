@@ -1,13 +1,13 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.api.record;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.record;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.ApiRequestCreator;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.account.Account;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.exception.ApiException;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.fetch.FetchFailureJson;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.fetch.FetchSuccessJson;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.upload.UploadFailureJson;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.upload.UploadRequestJson;
-import com.github.johypark97.varchivemacro.macro.core.scanner.api.record.upload.UploadSuccessJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.ApiRequestCreator;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.account.Account;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.exception.ApiException;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.fetch.FetchFailureJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.fetch.FetchSuccessJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.upload.UploadFailureJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.upload.UploadRequestJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.varchive.record.upload.UploadSuccessJson;
 import com.google.gson.Gson;
 import java.io.IOException;
 import java.net.http.HttpClient;
