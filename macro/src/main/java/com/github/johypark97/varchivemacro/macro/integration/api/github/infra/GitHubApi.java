@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.github.infra;
+package com.github.johypark97.varchivemacro.macro.integration.api.github.infra;
 
 import java.io.IOException;
 import java.net.URI;

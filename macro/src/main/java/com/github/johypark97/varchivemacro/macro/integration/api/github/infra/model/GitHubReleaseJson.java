@@ -1,6 +1,6 @@
-package com.github.johypark97.varchivemacro.macro.common.github.infra.model;
+package com.github.johypark97.varchivemacro.macro.integration.api.github.infra.model;
 
-import com.github.johypark97.varchivemacro.macro.common.github.domain.GitHubRelease;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.domain.GitHubRelease;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import java.time.ZonedDateTime;

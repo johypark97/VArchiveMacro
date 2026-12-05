@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.github.domain;
+package com.github.johypark97.varchivemacro.macro.integration.api.github.domain;
 
 import com.github.zafarkhaja.semver.Version;
 import java.time.ZonedDateTime;

@@ -1,8 +1,8 @@
 package com.github.johypark97.varchivemacro.macro.integration.app.app;
 
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigService;
-import com.github.johypark97.varchivemacro.macro.common.github.app.GitHubApiService;
-import com.github.johypark97.varchivemacro.macro.common.github.domain.GitHubRelease;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.app.GitHubApiService;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.domain.GitHubRelease;
 import com.github.johypark97.varchivemacro.macro.common.programdata.app.ProgramDataService;
 import com.github.johypark97.varchivemacro.macro.common.programdata.app.UpdateProgressHook;
 import com.github.johypark97.varchivemacro.macro.common.programdata.domain.DataVersion;

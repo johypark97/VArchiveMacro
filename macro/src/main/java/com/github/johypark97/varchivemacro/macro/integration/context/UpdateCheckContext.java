@@ -2,7 +2,7 @@ package com.github.johypark97.varchivemacro.macro.integration.context;
 
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigManager;
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigService;
-import com.github.johypark97.varchivemacro.macro.common.github.app.GitHubApiService;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.app.GitHubApiService;
 import com.github.johypark97.varchivemacro.macro.common.programdata.app.ProgramDataService;
 import com.github.johypark97.varchivemacro.macro.integration.app.app.ProgramVersionService;
 import com.github.johypark97.varchivemacro.macro.integration.app.app.VersionData;

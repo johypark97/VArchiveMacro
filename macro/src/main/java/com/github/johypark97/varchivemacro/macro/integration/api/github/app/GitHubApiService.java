@@ -1,12 +1,12 @@
-package com.github.johypark97.varchivemacro.macro.common.github.app;
+package com.github.johypark97.varchivemacro.macro.integration.api.github.app;
 
 import com.github.johypark97.varchivemacro.macro.common.GsonWrapper;
-import com.github.johypark97.varchivemacro.macro.common.github.domain.GitHubContent;
-import com.github.johypark97.varchivemacro.macro.common.github.domain.GitHubRelease;
-import com.github.johypark97.varchivemacro.macro.common.github.infra.GitHubApi;
-import com.github.johypark97.varchivemacro.macro.common.github.infra.GitHubApiUriBuilder;
-import com.github.johypark97.varchivemacro.macro.common.github.infra.model.GitHubContentJson;
-import com.github.johypark97.varchivemacro.macro.common.github.infra.model.GitHubReleaseJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.domain.GitHubContent;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.domain.GitHubRelease;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.infra.GitHubApi;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.infra.GitHubApiUriBuilder;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.infra.model.GitHubContentJson;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.infra.model.GitHubReleaseJson;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.io.IOException;

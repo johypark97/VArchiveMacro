@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.common.programdata.app;
 
-import com.github.johypark97.varchivemacro.macro.common.github.app.GitHubApiService;
+import com.github.johypark97.varchivemacro.macro.integration.api.github.app.GitHubApiService;
 import com.github.johypark97.varchivemacro.macro.common.programdata.domain.DataVersion;
 import com.github.johypark97.varchivemacro.macro.common.programdata.infra.DataUpdater;
 import com.github.johypark97.varchivemacro.macro.common.programdata.infra.VersionFetcher;
