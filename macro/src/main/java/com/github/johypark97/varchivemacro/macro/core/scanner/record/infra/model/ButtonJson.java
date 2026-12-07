@@ -50,7 +50,7 @@ public enum ButtonJson {
                 case 5 -> ButtonJson.B5;
                 case 6 -> ButtonJson.B6;
                 case 8 -> ButtonJson.B8;
-                default -> throw RecordJsonErrorCode.INVALID_BUTTON_VALUE.exception(value);
+                default -> throw new JsonParseException("Invalid button value: " + value);
             };
         }
     }
