@@ -49,7 +49,8 @@ public class SqliteSongStorage implements SongStorage {
 
                     Category category = categoryByName.get(categoryName);
                     if (category == null) {
-                        throw SongStorageErrorCode.CATEGORY_NOT_FOUND.exception(categoryName, name);
+                        throw new IllegalStateException("Category not found: %s (pack: %s)".formatted(categoryName,
+                                name));
                     }
 
                     packByName.put(name, new Pack(name, priority, category));
@@ -68,7 +69,8 @@ public class SqliteSongStorage implements SongStorage {
 
                     Pack pack = packByName.get(packName);
                     if (pack == null) {
-                        throw SongStorageErrorCode.PACK_NOT_FOUND.exception(packName, id);
+                        throw new IllegalStateException("Pack not found: %s (songId: %s)".formatted(packName,
+                                id));
                     }
 
                     songList.add(new Song(id, title, composer, priority, pack));
