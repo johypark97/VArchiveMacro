@@ -1,6 +1,8 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.app;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.domain.exception.OcrErrorCode;
 import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra.Tesseract;
+import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra.TesseractInitializationException;
 import java.util.function.Supplier;
 
 public class OcrServiceFactory implements Supplier<OcrService> {
@@ -14,6 +16,10 @@ public class OcrServiceFactory implements Supplier<OcrService> {
 
     @Override
     public OcrService get() {
-        return new OcrService(new Tesseract(directory, language));
+        try {
+            return new OcrService(new Tesseract(directory, language));
+        } catch (TesseractInitializationException e) {
+            throw OcrErrorCode.INITIALIZATION_FAILED.exception(e);
+        }
     }
 }

@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.exception;
+package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra;
 
 import java.io.Serial;
 

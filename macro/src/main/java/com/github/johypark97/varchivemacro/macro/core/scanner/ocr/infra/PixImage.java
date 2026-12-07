@@ -1,6 +1,5 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.exception.PixError;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,7 +33,7 @@ public class PixImage implements AutoCloseable {
         return new PixImage(pixInstance);
     }
 
-    public static PixImage from(byte[] pngBytes) throws PixError {
+    public static PixImage from(byte[] pngBytes) {
         PIX pixInstance = leptonica.pixReadMemPng(pngBytes, pngBytes.length);
         if (pixInstance == null) {
             throw new PixError("Error: pixReadMemPng()");
@@ -43,7 +42,7 @@ public class PixImage implements AutoCloseable {
         return new PixImage(pixInstance);
     }
 
-    public byte[] toPngBytes() throws PixError {
+    public byte[] toPngBytes() {
         try (BytePointer ptr_buffer = new BytePointer();
                 SizeTPointer ptr_size_t = new SizeTPointer(1)) {
             if (leptonica.pixWriteMemPng(ptr_buffer, ptr_size_t, pixInstance, 0) != 0) {
@@ -66,7 +65,7 @@ public class PixImage implements AutoCloseable {
         return pixInstance.h();
     }
 
-    public PixImage copy() throws PixError {
+    public PixImage copy() {
         PIX pix = leptonica.pixCopy(null, pixInstance);
         if (pix == null) {
             throw new PixError("Error: pixCopy()");
@@ -75,7 +74,7 @@ public class PixImage implements AutoCloseable {
         return new PixImage(pix);
     }
 
-    public PixImage crop(int x, int y, int width, int height) throws PixError {
+    public PixImage crop(int x, int y, int width, int height) {
         try (BOX box = leptonica.boxCreate(x, y, width, height)) {
             if (box == null) {
                 throw new PixError("Error: boxCreate()");
@@ -97,7 +96,7 @@ public class PixImage implements AutoCloseable {
         leptonica.pixContrastTRC(pixInstance, pixInstance, factor);
     }
 
-    public void convertRGBToLuminance() throws PixError {
+    public void convertRGBToLuminance() {
         try (PIX p = leptonica.pixConvertRGBToLuminance(pixInstance)) {
             if (p == null) {
                 throw new PixError("Error: pixConvertRGBToLuminance()");
@@ -117,7 +116,7 @@ public class PixImage implements AutoCloseable {
         leptonica.pixGammaTRC(pixInstance, pixInstance, gamma, minval, maxval);
     }
 
-    public float[] getGrayHistogram(int factor) throws PixError {
+    public float[] getGrayHistogram(int factor) {
         try (NUMA numa = leptonica.pixGetGrayHistogram(pixInstance, factor)) {
             if (numa == null) {
                 throw new PixError("Error: pixGetGrayHistogram()");
@@ -134,7 +133,7 @@ public class PixImage implements AutoCloseable {
                 for (int i = 0; i < size; i++) {
                     if (leptonica.numaGetFValue(numa, i, p.getPointer(i)) != 0) {
                         leptonica.numaDestroy(numa);
-                        throw new PixError("Error: numaGetCount()");
+                        throw new PixError("Error: numaGetFValue()");
                     }
                 }
 
@@ -147,14 +146,13 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public void invert() throws PixError {
+    public void invert() {
         if (leptonica.pixInvert(pixInstance, pixInstance) == null) {
             throw new PixError("Error: pixInvert()");
         }
     }
 
-    public void scaleGeneral(float scalex, float scaley, float sharpfract, int sharpwidth)
-            throws PixError {
+    public void scaleGeneral(float scalex, float scaley, float sharpfract, int sharpwidth) {
         try (PIX p = leptonica.pixScaleGeneral(
                 pixInstance,
                 scalex,
@@ -162,7 +160,7 @@ public class PixImage implements AutoCloseable {
                 sharpfract,
                 sharpwidth)) {
             if (p == null) {
-                throw new PixError("Error: pixScale()");
+                throw new PixError("Error: pixScaleGeneral()");
             }
 
             PixError e = copyToPixInstance(p);
@@ -174,7 +172,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public boolean thresholdPixelSum(int thresh) throws PixError {
+    public boolean thresholdPixelSum(int thresh) {
         try (IntPointer ptr_isAbove = new IntPointer(1)) {
             if (leptonica.pixThresholdPixelSum(pixInstance, thresh, ptr_isAbove, null) != 0) {
                 throw new PixError("Error: pixThresholdPixelSum()");
@@ -184,7 +182,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public void thresholdToBinary(int thresh) throws PixError {
+    public void thresholdToBinary(int thresh) {
         try (PIX p = leptonica.pixThresholdToBinary(pixInstance, thresh)) {
             if (p == null) {
                 throw new PixError("Error: pixThresholdToBinary()");
@@ -199,7 +197,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public void erode(int originx, int originy, int[][] kernel) throws PixError {
+    public void erode(int originx, int originy, int[][] kernel) {
         try (SEL sel = createSel(kernel)) {
             sel.cx(originx);
             sel.cy(originy);
@@ -211,7 +209,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public void dilate(int originx, int originy, int[][] kernel) throws PixError {
+    public void dilate(int originx, int originy, int[][] kernel) {
         try (SEL sel = createSel(kernel)) {
             sel.cx(originx);
             sel.cy(originy);
@@ -223,7 +221,7 @@ public class PixImage implements AutoCloseable {
         }
     }
 
-    public float getGrayRatio(int factor, int threshold) throws PixError {
+    public float getGrayRatio(int factor, int threshold) {
         float black;
         float sum = 0;
         float[] histogram = getGrayHistogram(factor);
@@ -247,7 +245,7 @@ public class PixImage implements AutoCloseable {
                 : null;
     }
 
-    protected SEL createSel(int[][] kernel) throws PixError {
+    protected SEL createSel(int[][] kernel) {
         int width = kernel[0].length;
         int height = kernel.length;
 

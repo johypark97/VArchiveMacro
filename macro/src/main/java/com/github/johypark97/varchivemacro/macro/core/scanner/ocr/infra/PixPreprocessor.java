@@ -1,21 +1,18 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.exception.PixError;
-
 public class PixPreprocessor {
     private static final int[][] KERNEL33 = {{1, 1, 1}, {1, 1, 1}, {1, 1, 1}};
 
-    public static void thresholdWhite(PixImage pix) throws PixError {
+    public static void thresholdWhite(PixImage pix) {
         pix.convertRGBToLuminance();
         pix.thresholdToBinary(192);
     }
 
-    public static void preprocessTitle(PixImage pix) throws PixError {
+    public static void preprocessTitle(PixImage pix) {
         preprocessTitle(pix, 2, 1, 1);
     }
 
-    public static void preprocessTitle(PixImage pix, int dilation, float sx, float sy)
-            throws PixError {
+    public static void preprocessTitle(PixImage pix, int dilation, float sx, float sy) {
         thresholdWhite(pix);
         pix.invert();
 
@@ -28,7 +25,7 @@ public class PixPreprocessor {
         }
     }
 
-    public static void preprocessCell(PixImage pix) throws PixError {
+    public static void preprocessCell(PixImage pix) {
         pix.convertRGBToLuminance();
         pix.gammaTRC(0.2f, 0, 255);
         pix.invert();

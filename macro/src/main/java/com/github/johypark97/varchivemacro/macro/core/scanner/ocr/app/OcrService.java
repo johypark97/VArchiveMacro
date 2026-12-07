@@ -1,8 +1,8 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.app;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.domain.model.PngImage;
 import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra.PixImage;
 import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra.Tesseract;
-import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.model.PngImage;
 
 public class OcrService implements AutoCloseable {
     private final Tesseract tesseract;
@@ -16,7 +16,7 @@ public class OcrService implements AutoCloseable {
     }
 
     @Override
-    public void close() throws Exception {
+    public void close() {
         tesseract.close();
     }
 }

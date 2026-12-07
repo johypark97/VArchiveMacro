@@ -1,6 +1,5 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.ocr.infra;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.ocr.exception.OcrInitializationError;
 import java.util.Objects;
 import org.bytedeco.javacpp.BytePointer;
 import org.bytedeco.tesseract.TessBaseAPI;
@@ -8,11 +7,11 @@ import org.bytedeco.tesseract.TessBaseAPI;
 public class Tesseract implements AutoCloseable {
     private final TessBaseAPI tessBaseAPI;
 
-    public Tesseract(String directory, String language) throws OcrInitializationError {
+    public Tesseract(String directory, String language) {
         tessBaseAPI = new TessBaseAPI();
 
         if (tessBaseAPI.Init(directory, language) != 0) {
-            throw new OcrInitializationError("Tesseract OCR initialization failed.");
+            throw new TesseractInitializationException("Tesseract OCR initialization failed.");
         }
     }
 
@@ -31,7 +30,7 @@ public class Tesseract implements AutoCloseable {
     }
 
     @Override
-    public void close() throws Exception {
+    public void close() {
         tessBaseAPI.End();
     }
 }
