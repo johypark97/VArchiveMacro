@@ -79,11 +79,11 @@ public class GitHubApiService {
         try {
             json = gson.fromJson(data, type);
         } catch (JsonParseException e) {
-            throw GitHubApiErrorCode.INVALID_RESPONSE.exception("Invalid JSON from " + uri, e);
+            throw GitHubApiErrorCode.INVALID_RESPONSE.exception(e, "Invalid JSON", uri);
         }
 
         if (json == null) {
-            throw GitHubApiErrorCode.INVALID_RESPONSE.exception("Empty JSON response from " + uri);
+            throw GitHubApiErrorCode.INVALID_RESPONSE.exception("Empty JSON response", uri);
         }
 
         return json;
@@ -101,11 +101,10 @@ public class GitHubApiService {
                 httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (httpResponse.statusCode() != HttpURLConnection.HTTP_OK) {
-            throw GitHubApiErrorCode.UNEXPECTED_HTTP_STATUS.exception(String.format(
-                    "GitHub API request to %s returned HTTP %d: %s",
+            throw GitHubApiErrorCode.UNEXPECTED_HTTP_STATUS.exception(
                     uri,
                     httpResponse.statusCode(),
-                    httpResponse.body()));
+                    httpResponse.body());
         }
 
         return httpResponse.body();

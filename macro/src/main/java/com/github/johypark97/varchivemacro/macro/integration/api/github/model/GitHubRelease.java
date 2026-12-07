@@ -26,9 +26,7 @@ public record GitHubRelease(
         try {
             return ZonedDateTime.parse(createdAt);
         } catch (DateTimeParseException e) {
-            throw GitHubApiErrorCode.INVALID_RELEASE_DATE.exception(
-                    "Invalid created_at for release " + tagName + ": " + createdAt,
-                    e);
+            throw GitHubApiErrorCode.INVALID_RELEASE_DATE.exception(e, tagName, createdAt);
         }
     }
 }
