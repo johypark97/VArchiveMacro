@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.infra.layout;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.exception.NotSupportedResolutionException;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.exception.CaptureErrorCode;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.layout.RegionLayout;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Resolution;
 import java.util.Arrays;
@@ -20,12 +20,12 @@ public class RegionLayoutProvider {
         return new RegionLayoutProvider(new FhdRegionLayout());
     }
 
-    public RegionLayout getLayout(Resolution resolution) throws NotSupportedResolutionException {
+    public RegionLayout getLayout(Resolution resolution) {
         Objects.requireNonNull(resolution);
 
         RegionLayout regionLayout = layoutMap.get(resolution);
         if (regionLayout == null) {
-            throw new NotSupportedResolutionException(resolution);
+            throw CaptureErrorCode.unsupportedResolution(resolution.width(), resolution.height());
         }
 
         return regionLayout;

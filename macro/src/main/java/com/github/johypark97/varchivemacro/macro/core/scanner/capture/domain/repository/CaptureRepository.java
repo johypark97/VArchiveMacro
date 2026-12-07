@@ -1,5 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.repository;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.exception.CaptureException;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Capture;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureImage;
 import java.util.List;
@@ -19,7 +20,8 @@ public interface CaptureRepository {
     /**
      * Replaces an existing capture and returns the stored snapshot.
      *
-     * @throws java.util.NoSuchElementException if the capture ID does not exist
+     * @throws CaptureException if the capture ID does not exist or the capture image differs from
+     *                          the stored image
      */
     Capture update(Capture capture);
 

@@ -75,8 +75,7 @@ public class DiskCachedCaptureRepository implements CaptureRepository {
         Capture updatedCapture = captureById.computeIfPresent(
                 captureId, (_, current) -> {
                     if (current.getCaptureImage() != capture.getCaptureImage()) {
-                        throw new IllegalArgumentException(
-                                "Capture image does not match for id: " + captureId);
+                        throw CaptureErrorCode.CAPTURE_IMAGE_MISMATCH.exception(captureId);
                     }
 
                     return capture;

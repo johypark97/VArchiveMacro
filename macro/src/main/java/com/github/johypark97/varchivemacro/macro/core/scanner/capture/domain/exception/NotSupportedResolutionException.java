@@ -1,13 +1,25 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.exception;
 
-import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.Resolution;
 import java.io.Serial;
 
-public class NotSupportedResolutionException extends Exception {
+public class NotSupportedResolutionException extends CaptureException {
     @Serial
     private static final long serialVersionUID = -4175436171492621641L;
 
-    public NotSupportedResolutionException(Resolution resolution) {
-        super("Not supported resolution: " + resolution.width() + "x" + resolution.height());
+    private final int width;
+    private final int height;
+
+    NotSupportedResolutionException(String message, int width, int height) {
+        super(CaptureErrorCode.UNSUPPORTED_RESOLUTION, message);
+        this.width = width;
+        this.height = height;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 }

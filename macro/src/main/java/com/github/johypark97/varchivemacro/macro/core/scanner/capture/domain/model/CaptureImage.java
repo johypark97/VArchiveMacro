@@ -1,9 +1,10 @@
 package com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model;
 
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.exception.CaptureErrorCode;
+import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.exception.CaptureException;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
-import java.awt.image.RasterFormatException;
 import java.awt.image.RenderedImage;
 import java.awt.image.WritableRaster;
 import java.util.function.Supplier;
@@ -12,6 +13,11 @@ import java.util.function.Supplier;
  * Supplies images for read-only use. Callers must not modify the returned image or its raster.
  */
 public interface CaptureImage extends Supplier<RenderedImage> {
+    /**
+     * Returns a copy of the requested image region.
+     *
+     * @throws CaptureException if the crop region is outside the image
+     */
     default BufferedImage crop(Region region) {
         RenderedImage image = get();
 
@@ -25,7 +31,7 @@ public interface CaptureImage extends Supplier<RenderedImage> {
                 image.getHeight());
 
         if (!imageBounds.contains(bounds)) {
-            throw new RasterFormatException("Crop region is outside the image");
+            throw CaptureErrorCode.CROP_REGION_OUT_OF_BOUNDS.exception();
         }
 
         ColorModel colorModel = image.getColorModel();
