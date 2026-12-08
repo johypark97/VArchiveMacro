@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.integration.api.varchive.record;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.json;
 
 public enum Pattern {
     NM("NORMAL"),

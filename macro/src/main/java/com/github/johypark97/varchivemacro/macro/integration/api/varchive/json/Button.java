@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.integration.api.varchive.record;
+package com.github.johypark97.varchivemacro.macro.integration.api.varchive.json;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -34,15 +34,19 @@ public enum Button {
 
     public static class GsonDeserializer implements JsonDeserializer<Button> {
         @Override
-        public Button deserialize(JsonElement json,
-                                  Type typeOfT,
-                                  JsonDeserializationContext context) throws JsonParseException {
-            return switch (json.getAsInt()) {
+        public Button deserialize(
+                JsonElement json,
+                Type typeOfT,
+                JsonDeserializationContext context
+        ) throws JsonParseException {
+            int value = json.getAsInt();
+
+            return switch (value) {
                 case 4 -> Button.B4;
                 case 5 -> Button.B5;
                 case 6 -> Button.B6;
                 case 8 -> Button.B8;
-                default -> throw new JsonParseException("Invalid button value: " + json.getAsInt());
+                default -> throw new JsonParseException("Invalid button value: " + value);
             };
         }
     }
