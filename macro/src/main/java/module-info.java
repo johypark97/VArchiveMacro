@@ -34,7 +34,7 @@ module varchivemacro.macro {
     exports com.github.johypark97.varchivemacro.macro.common.config.storage.dto to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.integration.api.github.json to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.common.license.infra.model to com.google.gson;
-    exports com.github.johypark97.varchivemacro.macro.common.programdata.infra.model to com.google.gson;
+    exports com.github.johypark97.varchivemacro.macro.integration.app.version.json to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.core.scanner.record.infra.model to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.core.scanner.song.infra.model to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.libscanner to com.google.gson;

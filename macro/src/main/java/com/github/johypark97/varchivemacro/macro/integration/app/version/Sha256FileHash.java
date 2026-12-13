@@ -1,8 +1,8 @@
-package com.github.johypark97.varchivemacro.macro.common.programdata.infra.utility;
+package com.github.johypark97.varchivemacro.macro.integration.app.version;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
-import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.DigestInputStream;
@@ -11,7 +11,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
 public class Sha256FileHash {
-    public static final String HASH_ALGORITHM = "SHA-256";
+    private static final String HASH_ALGORITHM = "SHA-256";
 
     public static String calculate(Path path) throws IOException {
         MessageDigest digest;
@@ -21,10 +21,9 @@ public class Sha256FileHash {
             throw new RuntimeException(e);
         }
 
-        try (InputStream stream = new BufferedInputStream(Files.newInputStream(path));
-                DigestInputStream x = new DigestInputStream(stream, digest)) {
-            while (x.read() != -1)
-                ;
+        try (DigestInputStream stream = new DigestInputStream(
+                new BufferedInputStream(Files.newInputStream(path)), digest)) {
+            stream.transferTo(OutputStream.nullOutputStream());
         }
 
         return HexFormat.of().formatHex(digest.digest());

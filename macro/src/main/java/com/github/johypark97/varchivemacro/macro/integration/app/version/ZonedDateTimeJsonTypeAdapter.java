@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.programdata.infra.model;
+package com.github.johypark97.varchivemacro.macro.integration.app.version;
 
 import com.github.johypark97.varchivemacro.macro.common.converter.ZonedDateTimeConverter;
 import com.google.gson.JsonDeserializationContext;
@@ -14,14 +14,20 @@ import java.time.ZonedDateTime;
 public class ZonedDateTimeJsonTypeAdapter
         implements JsonSerializer<ZonedDateTime>, JsonDeserializer<ZonedDateTime> {
     @Override
-    public JsonElement serialize(ZonedDateTime zonedDateTime, Type type,
-            JsonSerializationContext jsonSerializationContext) {
+    public JsonElement serialize(
+            ZonedDateTime zonedDateTime,
+            Type type,
+            JsonSerializationContext jsonSerializationContext
+    ) {
         return new JsonPrimitive(ZonedDateTimeConverter.format(zonedDateTime));
     }
 
     @Override
-    public ZonedDateTime deserialize(JsonElement jsonElement, Type type,
-            JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
+    public ZonedDateTime deserialize(
+            JsonElement jsonElement,
+            Type type,
+            JsonDeserializationContext jsonDeserializationContext
+    ) throws JsonParseException {
         return ZonedDateTimeConverter.parse(jsonElement.getAsString());
     }
 }

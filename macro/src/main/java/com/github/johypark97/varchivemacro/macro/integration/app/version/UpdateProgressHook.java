@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.programdata.app;
+package com.github.johypark97.varchivemacro.macro.integration.app.version;
 
 import java.nio.file.Path;
 import java.util.Optional;
