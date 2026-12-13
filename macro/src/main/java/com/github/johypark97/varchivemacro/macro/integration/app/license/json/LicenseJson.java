@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.license.infra.model;
+package com.github.johypark97.varchivemacro.macro.integration.app.license.json;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.reflect.TypeToken;
