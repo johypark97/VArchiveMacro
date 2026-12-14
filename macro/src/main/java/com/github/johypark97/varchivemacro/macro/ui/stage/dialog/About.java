@@ -1,12 +1,12 @@
 package com.github.johypark97.varchivemacro.macro.ui.stage.dialog;
 
-import com.github.johypark97.varchivemacro.macro.common.converter.ZonedDateTimeConverter;
+import com.github.johypark97.varchivemacro.macro.common.converter.OffsetDateTimeConverter;
 import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.common.resource.BuildInfo;
 import com.github.johypark97.varchivemacro.macro.integration.context.GlobalContext;
 import com.github.johypark97.varchivemacro.macro.integration.context.UpdateCheckContext;
 import java.io.IOException;
-import java.time.ZonedDateTime;
+import java.time.OffsetDateTime;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -36,11 +36,11 @@ public class About extends Alert {
 
             box.getChildren().add(new Label(
                     language.getFormatString("home.about.programDataVersion",
-                            ZonedDateTimeConverter.format(
+                            OffsetDateTimeConverter.format(
                                     updateCheckContext.programVersionService.getProgramDataVersion()))));
 
             box.getChildren().add(new Label(language.getFormatString("home.about.buildDate",
-                    ZonedDateTimeConverter.format(ZonedDateTime.parse(BuildInfo.date)))));
+                    OffsetDateTimeConverter.format(OffsetDateTime.parse(BuildInfo.date)))));
 
             HBox sourceCodeBox = new HBox();
             sourceCodeBox.setAlignment(Pos.CENTER_LEFT);

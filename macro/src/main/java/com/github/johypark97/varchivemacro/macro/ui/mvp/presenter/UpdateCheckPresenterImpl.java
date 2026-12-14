@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.ui.mvp.presenter;
 
-import com.github.johypark97.varchivemacro.macro.common.converter.ZonedDateTimeConverter;
+import com.github.johypark97.varchivemacro.macro.common.converter.OffsetDateTimeConverter;
 import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.integration.app.app.ProgramVersionService;
 import com.github.johypark97.varchivemacro.macro.integration.context.GlobalContext;
@@ -12,7 +12,7 @@ import com.github.zafarkhaja.semver.Version;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import java.nio.file.Path;
-import java.time.ZonedDateTime;
+import java.time.OffsetDateTime;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javafx.application.Platform;
 import org.slf4j.Logger;
@@ -98,12 +98,12 @@ public class UpdateCheckPresenterImpl implements UpdateCheck.Presenter {
 
             service.fetchLatestProgramDataVersion();
             if (service.isProgramDataUpdated()) {
-                ZonedDateTime currentVersion = service.getProgramDataVersion();
-                ZonedDateTime latestVersion = service.getLatestProgramDataVersion();
+                OffsetDateTime currentVersion = service.getProgramDataVersion();
+                OffsetDateTime latestVersion = service.getLatestProgramDataVersion();
 
                 Platform.runLater(() -> view.addProgramDataUpdatedMessage(
-                        ZonedDateTimeConverter.format(currentVersion),
-                        ZonedDateTimeConverter.format(latestVersion)));
+                        OffsetDateTimeConverter.format(currentVersion),
+                        OffsetDateTimeConverter.format(latestVersion)));
 
                 return 0;
             }

@@ -21,8 +21,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
 import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
@@ -123,13 +123,13 @@ public class VersionAppService {
         latestVersionStateStore.setLatestProgramDataVersion(fetchRemoteDataVersion());
     }
 
-    public ZonedDateTime getLatestProgramDataVersion() {
+    public OffsetDateTime getLatestProgramDataVersion() {
         return latestVersionStateStore.getLatestProgramDataVersion()
                 .map(DataVersion::version)
-                .orElse(ZonedDateTime.of(LocalDateTime.MIN, ZoneOffset.UTC));
+                .orElse(OffsetDateTime.of(LocalDateTime.MIN, ZoneOffset.UTC));
     }
 
-    public ZonedDateTime getProgramDataVersion() throws IOException {
+    public OffsetDateTime getProgramDataVersion() throws IOException {
         return readLocalDataVersion().version();
     }
 

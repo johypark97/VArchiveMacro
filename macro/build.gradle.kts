@@ -1,4 +1,4 @@
-import java.time.ZonedDateTime
+import java.time.OffsetDateTime
 import java.time.temporal.ChronoUnit
 
 val appName = "VArchive Macro"
@@ -71,7 +71,7 @@ tasks.register<WriteProperties>("buildProperties") {
     description = "Creates a properties file containing the build information."
 
     destinationFile = File(sourceSets.main.get().output.resourcesDir, "build.properties")
-    property("build.date", ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS))
+    property("build.date", OffsetDateTime.now().truncatedTo(ChronoUnit.SECONDS))
     property("build.version", version)
 }
 
