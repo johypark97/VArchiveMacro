@@ -258,7 +258,7 @@ public class ScannerScannerPresenterImpl implements ScannerScanner.Presenter {
 
         AppConfigManager.INSTANCE.getAppConfigService().editConfig(
                 appConfig -> appConfig.editScannerConfig(
-                        scannerConfig -> scannerConfig.setSelectedCategory(
+                        scannerConfig -> scannerConfig.setSelectedCategoryIfPresent(
                                 getSelectedCategorySet())));
 
         return true;

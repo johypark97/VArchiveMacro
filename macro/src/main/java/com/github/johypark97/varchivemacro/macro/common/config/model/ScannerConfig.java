@@ -76,8 +76,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return startKey;
         }
 
-        public Editor setStartKey(InputKeyCombination value) {
-            startKey = startKey.with(value);
+        public Editor setStartKeyIfPresent(InputKeyCombination value) {
+            startKey = startKey.withIfPresent(value);
             return this;
         }
 
@@ -85,8 +85,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return stopKey;
         }
 
-        public Editor setStopKey(InputKeyCombination value) {
-            stopKey = stopKey.with(value);
+        public Editor setStopKeyIfPresent(InputKeyCombination value) {
+            stopKey = stopKey.withIfPresent(value);
             return this;
         }
 
@@ -94,8 +94,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return selectedCategory;
         }
 
-        public Editor setSelectedCategory(Set<String> value) {
-            selectedCategory = selectedCategory.with(value);
+        public Editor setSelectedCategoryIfPresent(Set<String> value) {
+            selectedCategory = selectedCategory.withIfPresent(value);
             return this;
         }
 
@@ -103,8 +103,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return accountFile;
         }
 
-        public Editor setAccountFile(String value) {
-            accountFile = accountFile.with(value);
+        public Editor setAccountFileIfPresent(String value) {
+            accountFile = accountFile.withIfPresent(value);
             return this;
         }
 
@@ -112,8 +112,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return cacheDirectory;
         }
 
-        public Editor setCacheDirectory(String value) {
-            cacheDirectory = cacheDirectory.with(value);
+        public Editor setCacheDirectoryIfPresent(String value) {
+            cacheDirectory = cacheDirectory.withIfPresent(value);
             return this;
         }
 
@@ -121,8 +121,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return autoAnalysis;
         }
 
-        public Editor setAutoAnalysis(boolean value) {
-            autoAnalysis = autoAnalysis.with(value);
+        public Editor setAutoAnalysisIfPresent(Boolean value) {
+            autoAnalysis = autoAnalysis.withIfPresent(value);
             return this;
         }
 
@@ -130,8 +130,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return analyzerThreadCount;
         }
 
-        public Editor setAnalyzerThreadCount(int value) {
-            analyzerThreadCount = analyzerThreadCount.with(value);
+        public Editor setAnalyzerThreadCountIfPresent(Integer value) {
+            analyzerThreadCount = analyzerThreadCount.withIfPresent(value);
             return this;
         }
 
@@ -139,8 +139,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return captureDelay;
         }
 
-        public Editor setCaptureDelay(int value) {
-            captureDelay = captureDelay.with(value);
+        public Editor setCaptureDelayIfPresent(Integer value) {
+            captureDelay = captureDelay.withIfPresent(value);
             return this;
         }
 
@@ -148,8 +148,8 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
             return keyHoldTime;
         }
 
-        public Editor setKeyHoldTime(int value) {
-            keyHoldTime = keyHoldTime.with(value);
+        public Editor setKeyHoldTimeIfPresent(Integer value) {
+            keyHoldTime = keyHoldTime.withIfPresent(value);
             return this;
         }
 

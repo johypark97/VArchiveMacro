@@ -42,8 +42,8 @@ public record ProgramConfig(SettingValue<Boolean> prereleaseNotification,
             return prereleaseNotification;
         }
 
-        public Editor setPrereleaseNotification(boolean value) {
-            prereleaseNotification = prereleaseNotification.with(value);
+        public Editor setPrereleaseNotificationIfPresent(Boolean value) {
+            prereleaseNotification = prereleaseNotification.withIfPresent(value);
             return this;
         }
 
@@ -51,8 +51,8 @@ public record ProgramConfig(SettingValue<Boolean> prereleaseNotification,
             return useSystemProxy;
         }
 
-        public Editor setUseSystemProxy(boolean value) {
-            useSystemProxy = useSystemProxy.with(value);
+        public Editor setUseSystemProxyIfPresent(Boolean value) {
+            useSystemProxy = useSystemProxy.withIfPresent(value);
             return this;
         }
 
@@ -60,8 +60,8 @@ public record ProgramConfig(SettingValue<Boolean> prereleaseNotification,
             return useSystemCertificateStore;
         }
 
-        public Editor setUseSystemCertificateStore(boolean value) {
-            useSystemCertificateStore = useSystemCertificateStore.with(value);
+        public Editor setUseSystemCertificateStoreIfPresent(Boolean value) {
+            useSystemCertificateStore = useSystemCertificateStore.withIfPresent(value);
             return this;
         }
 

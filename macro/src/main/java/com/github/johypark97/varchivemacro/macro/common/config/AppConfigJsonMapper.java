@@ -51,16 +51,20 @@ final class AppConfigJsonMapper {
     }
 
     static MacroConfig toMacroConfig(MacroConfigDto dto) {
+        if (dto == null) {
+            return MacroConfig.ofDefault();
+        }
+
         return MacroConfig.editDefault()
-                .setStartDownKey(toInputKeyCombination(dto.startDownKey))
-                .setStartUpKey(toInputKeyCombination(dto.startUpKey))
-                .setStopKey(toInputKeyCombination(dto.stopKey))
-                .setUploadKey(toInputKeyCombination(dto.uploadKey))
-                .setClientMode(toMacroClientMode(dto.clientMode))
-                .setCount(dto.count)
-                .setKeyHoldTime(dto.keyHoldTime)
-                .setPostCaptureDelay(dto.postCaptureDelay)
-                .setSongSwitchingTime(dto.songSwitchingTime)
+                .setStartDownKeyIfPresent(toInputKeyCombination(dto.startDownKey))
+                .setStartUpKeyIfPresent(toInputKeyCombination(dto.startUpKey))
+                .setStopKeyIfPresent(toInputKeyCombination(dto.stopKey))
+                .setUploadKeyIfPresent(toInputKeyCombination(dto.uploadKey))
+                .setClientModeIfPresent(toMacroClientMode(dto.clientMode))
+                .setCountIfPresent(dto.count)
+                .setKeyHoldTimeIfPresent(dto.keyHoldTime)
+                .setPostCaptureDelayIfPresent(dto.postCaptureDelay)
+                .setSongSwitchingTimeIfPresent(dto.songSwitchingTime)
                 .commit();
     }
 
@@ -75,10 +79,14 @@ final class AppConfigJsonMapper {
     }
 
     static ProgramConfig toProgramConfig(ProgramConfigDto dto) {
+        if (dto == null) {
+            return ProgramConfig.ofDefault();
+        }
+
         return ProgramConfig.editDefault()
-                .setPrereleaseNotification(dto.prereleaseNotification)
-                .setUseSystemProxy(dto.useSystemProxy)
-                .setUseSystemCertificateStore(dto.useSystemCertificateStore)
+                .setPrereleaseNotificationIfPresent(dto.prereleaseNotification)
+                .setUseSystemProxyIfPresent(dto.useSystemProxy)
+                .setUseSystemCertificateStoreIfPresent(dto.useSystemCertificateStore)
                 .commit();
     }
 
@@ -99,16 +107,20 @@ final class AppConfigJsonMapper {
     }
 
     static ScannerConfig toScannerConfig(ScannerConfigDto dto) {
+        if (dto == null) {
+            return ScannerConfig.ofDefault();
+        }
+
         return ScannerConfig.editDefault()
-                .setStartKey(toInputKeyCombination(dto.startKey))
-                .setStopKey(toInputKeyCombination(dto.stopKey))
-                .setSelectedCategory(dto.selectedCategory)
-                .setAccountFile(dto.accountFile)
-                .setCacheDirectory(dto.cacheDirectory)
-                .setAutoAnalysis(dto.autoAnalysis)
-                .setAnalyzerThreadCount(dto.analyzerThreadCount)
-                .setCaptureDelay(dto.captureDelay)
-                .setKeyHoldTime(dto.keyHoldTime)
+                .setStartKeyIfPresent(toInputKeyCombination(dto.startKey))
+                .setStopKeyIfPresent(toInputKeyCombination(dto.stopKey))
+                .setSelectedCategoryIfPresent(dto.selectedCategory)
+                .setAccountFileIfPresent(dto.accountFile)
+                .setCacheDirectoryIfPresent(dto.cacheDirectory)
+                .setAutoAnalysisIfPresent(dto.autoAnalysis)
+                .setAnalyzerThreadCountIfPresent(dto.analyzerThreadCount)
+                .setCaptureDelayIfPresent(dto.captureDelay)
+                .setKeyHoldTimeIfPresent(dto.keyHoldTime)
                 .commit();
     }
 
@@ -120,6 +132,10 @@ final class AppConfigJsonMapper {
     }
 
     static MacroClientMode toMacroClientMode(MacroClientModeDto dto) {
+        if (dto == null) {
+            return null;
+        }
+
         return switch (dto) {
             case AT_ONCE -> MacroClientMode.AT_ONCE;
             case SEPARATELY -> MacroClientMode.SEPARATELY;
@@ -138,6 +154,10 @@ final class AppConfigJsonMapper {
     }
 
     static InputKeyCombination toInputKeyCombination(ShortcutKey dto) {
+        if (dto == null || dto.key == null) {
+            return null;
+        }
+
         return new InputKeyCombination(dto.key, dto.ctrl, dto.alt, dto.shift);
     }
 }

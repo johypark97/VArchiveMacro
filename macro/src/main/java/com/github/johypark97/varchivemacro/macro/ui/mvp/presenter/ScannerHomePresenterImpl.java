@@ -226,7 +226,7 @@ public class ScannerHomePresenterImpl implements ScannerHome.Presenter {
 
         AppConfigManager.INSTANCE.getAppConfigService().editConfig(
                 appConfig -> appConfig.editScannerConfig(
-                        scannerConfig -> scannerConfig.setAccountFile(accountFile)));
+                        scannerConfig -> scannerConfig.setAccountFileIfPresent(accountFile)));
 
         Platform.runLater(() -> view.showProgress(
                 language.getString("scanner.recordLoader.progressBox.loadingRecord")));

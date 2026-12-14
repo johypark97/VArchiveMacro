@@ -189,7 +189,7 @@ public class MacroPresenterImpl implements Macro.Presenter {
     @Override
     public void updateCount(int value) {
         AppConfigManager.INSTANCE.getAppConfigService().editConfig(
-                appConfig -> appConfig.editMacroConfig(macroConfig -> macroConfig.setCount(value)));
+                appConfig -> appConfig.editMacroConfig(macroConfig -> macroConfig.setCountIfPresent(value)));
     }
 
     @Override

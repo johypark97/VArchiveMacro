@@ -20,14 +20,14 @@ public class ScannerConfigDto {
     public String cacheDirectory;
 
     @Expose
-    public boolean autoAnalysis;
+    public Boolean autoAnalysis;
 
     @Expose
-    public int analyzerThreadCount;
+    public Integer analyzerThreadCount;
 
     @Expose
-    public int captureDelay;
+    public Integer captureDelay;
 
     @Expose
-    public int keyHoldTime;
+    public Integer keyHoldTime;
 }

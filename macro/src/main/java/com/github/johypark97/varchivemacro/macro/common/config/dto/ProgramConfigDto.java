@@ -4,11 +4,11 @@ import com.google.gson.annotations.Expose;
 
 public class ProgramConfigDto {
     @Expose
-    public boolean prereleaseNotification;
+    public Boolean prereleaseNotification;
 
     @Expose
-    public boolean useSystemProxy;
+    public Boolean useSystemProxy;
 
     @Expose
-    public boolean useSystemCertificateStore;
+    public Boolean useSystemCertificateStore;
 }

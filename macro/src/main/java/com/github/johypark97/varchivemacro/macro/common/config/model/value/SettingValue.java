@@ -5,7 +5,11 @@ public record SettingValue<T>(T value, T defaultValue) {
         return new SettingValue<>(value, value);
     }
 
-    public SettingValue<T> with(T newValue) {
+    public SettingValue<T> withIfPresent(T newValue) {
+        if (newValue == null) {
+            return this;
+        }
+
         return new SettingValue<>(newValue, defaultValue);
     }
 }

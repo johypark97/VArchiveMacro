@@ -297,55 +297,55 @@ public class SettingPresenterImpl implements Setting.Presenter {
 
     @Override
     public void macro_onChangeClientMode(MacroClientMode value) {
-        appConfigEditor.editMacroConfig(x -> x.setClientMode(value));
+        appConfigEditor.editMacroConfig(x -> x.setClientModeIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void macro_onChangeUploadKey(KeyEvent event) {
-        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setUploadKey(key)),
+        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setUploadKeyIfPresent(key)),
                 view::setMacroUploadKeyText);
     }
 
     @Override
     public void macro_onChangeStartUpKey(KeyEvent event) {
-        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setStartUpKey(key)),
+        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setStartUpKeyIfPresent(key)),
                 view::setMacroStartUpKeyText);
     }
 
     @Override
     public void macro_onChangeStartDownKey(KeyEvent event) {
-        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setStartDownKey(key)),
+        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setStartDownKeyIfPresent(key)),
                 view::setMacroStartDownKeyText);
     }
 
     @Override
     public void macro_onChangeStopKey(KeyEvent event) {
-        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setStopKey(key)),
+        updateKey(event, key -> appConfigEditor.editMacroConfig(x -> x.setStopKeyIfPresent(key)),
                 view::setMacroStopKeyText);
     }
 
     @Override
     public void macro_onChangeSongSwitchingTime(int value) {
-        appConfigEditor.editMacroConfig(x -> x.setSongSwitchingTime(value));
+        appConfigEditor.editMacroConfig(x -> x.setSongSwitchingTimeIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void macro_onChangePostCaptureDelay(int value) {
-        appConfigEditor.editMacroConfig(x -> x.setPostCaptureDelay(value));
+        appConfigEditor.editMacroConfig(x -> x.setPostCaptureDelayIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void macro_onChangeKeyHoldTime(int value) {
-        appConfigEditor.editMacroConfig(x -> x.setKeyHoldTime(value));
+        appConfigEditor.editMacroConfig(x -> x.setKeyHoldTimeIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void scanner_onChangeAccountFile(String value) {
-        appConfigEditor.editScannerConfig(x -> x.setAccountFile(value));
+        appConfigEditor.editScannerConfig(x -> x.setAccountFileIfPresent(value));
         invalidAccountFile = true;
         changed.set(true);
     }
@@ -368,19 +368,19 @@ public class SettingPresenterImpl implements Setting.Presenter {
 
     @Override
     public void scanner_onChangeStartKey(KeyEvent event) {
-        updateKey(event, key -> appConfigEditor.editScannerConfig(x -> x.setStartKey(key)),
+        updateKey(event, key -> appConfigEditor.editScannerConfig(x -> x.setStartKeyIfPresent(key)),
                 view::setScannerStartKeyText);
     }
 
     @Override
     public void scanner_onChangeStopKey(KeyEvent event) {
-        updateKey(event, key -> appConfigEditor.editScannerConfig(x -> x.setStopKey(key)),
+        updateKey(event, key -> appConfigEditor.editScannerConfig(x -> x.setStopKeyIfPresent(key)),
                 view::setScannerStopKeyText);
     }
 
     @Override
     public void scanner_onChangeCacheDirectory(String value) {
-        appConfigEditor.editScannerConfig(x -> x.setCacheDirectory(value));
+        appConfigEditor.editScannerConfig(x -> x.setCacheDirectoryIfPresent(value));
         invalidCacheDirectory = true;
         changed.set(true);
     }
@@ -403,43 +403,43 @@ public class SettingPresenterImpl implements Setting.Presenter {
 
     @Override
     public void scanner_onChangeAutoAnalysis(boolean value) {
-        appConfigEditor.editScannerConfig(x -> x.setAutoAnalysis(value));
+        appConfigEditor.editScannerConfig(x -> x.setAutoAnalysisIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void scanner_onChangeAnalyzerThreadCount(int value) {
-        appConfigEditor.editScannerConfig(x -> x.setAnalyzerThreadCount(value));
+        appConfigEditor.editScannerConfig(x -> x.setAnalyzerThreadCountIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void scanner_onChangeCaptureDelay(int value) {
-        appConfigEditor.editScannerConfig(x -> x.setCaptureDelay(value));
+        appConfigEditor.editScannerConfig(x -> x.setCaptureDelayIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void scanner_onChangeKeyHoldTime(int value) {
-        appConfigEditor.editScannerConfig(x -> x.setKeyHoldTime(value));
+        appConfigEditor.editScannerConfig(x -> x.setKeyHoldTimeIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void program_onChangePrereleaseNotification(boolean value) {
-        appConfigEditor.editProgramConfig(x -> x.setPrereleaseNotification(value));
+        appConfigEditor.editProgramConfig(x -> x.setPrereleaseNotificationIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void program_onUseSystemProxy(boolean value) {
-        appConfigEditor.editProgramConfig(x -> x.setUseSystemProxy(value));
+        appConfigEditor.editProgramConfig(x -> x.setUseSystemProxyIfPresent(value));
         changed.set(true);
     }
 
     @Override
     public void program_onUseSystemCertificateStore(boolean value) {
-        appConfigEditor.editProgramConfig(x -> x.setUseSystemCertificateStore(value));
+        appConfigEditor.editProgramConfig(x -> x.setUseSystemCertificateStoreIfPresent(value));
         changed.set(true);
     }
 }

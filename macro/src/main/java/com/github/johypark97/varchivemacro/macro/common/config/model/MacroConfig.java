@@ -74,8 +74,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return startDownKey;
         }
 
-        public Editor setStartDownKey(InputKeyCombination value) {
-            startDownKey = startDownKey.with(value);
+        public Editor setStartDownKeyIfPresent(InputKeyCombination value) {
+            startDownKey = startDownKey.withIfPresent(value);
             return this;
         }
 
@@ -83,8 +83,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return startUpKey;
         }
 
-        public Editor setStartUpKey(InputKeyCombination value) {
-            startUpKey = startUpKey.with(value);
+        public Editor setStartUpKeyIfPresent(InputKeyCombination value) {
+            startUpKey = startUpKey.withIfPresent(value);
             return this;
         }
 
@@ -92,8 +92,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return stopKey;
         }
 
-        public Editor setStopKey(InputKeyCombination value) {
-            stopKey = stopKey.with(value);
+        public Editor setStopKeyIfPresent(InputKeyCombination value) {
+            stopKey = stopKey.withIfPresent(value);
             return this;
         }
 
@@ -101,8 +101,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return uploadKey;
         }
 
-        public Editor setUploadKey(InputKeyCombination value) {
-            uploadKey = uploadKey.with(value);
+        public Editor setUploadKeyIfPresent(InputKeyCombination value) {
+            uploadKey = uploadKey.withIfPresent(value);
             return this;
         }
 
@@ -110,8 +110,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return clientMode;
         }
 
-        public Editor setClientMode(MacroClientMode value) {
-            clientMode = clientMode.with(value);
+        public Editor setClientModeIfPresent(MacroClientMode value) {
+            clientMode = clientMode.withIfPresent(value);
             return this;
         }
 
@@ -119,8 +119,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return count;
         }
 
-        public Editor setCount(int value) {
-            count = count.with(value);
+        public Editor setCountIfPresent(Integer value) {
+            count = count.withIfPresent(value);
             return this;
         }
 
@@ -128,8 +128,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return keyHoldTime;
         }
 
-        public Editor setKeyHoldTime(int value) {
-            keyHoldTime = keyHoldTime.with(value);
+        public Editor setKeyHoldTimeIfPresent(Integer value) {
+            keyHoldTime = keyHoldTime.withIfPresent(value);
             return this;
         }
 
@@ -137,8 +137,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return postCaptureDelay;
         }
 
-        public Editor setPostCaptureDelay(int value) {
-            postCaptureDelay = postCaptureDelay.with(value);
+        public Editor setPostCaptureDelayIfPresent(Integer value) {
+            postCaptureDelay = postCaptureDelay.withIfPresent(value);
             return this;
         }
 
@@ -146,8 +146,8 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
             return songSwitchingTime;
         }
 
-        public Editor setSongSwitchingTime(int value) {
-            songSwitchingTime = songSwitchingTime.with(value);
+        public Editor setSongSwitchingTimeIfPresent(Integer value) {
+            songSwitchingTime = songSwitchingTime.withIfPresent(value);
             return this;
         }
 
