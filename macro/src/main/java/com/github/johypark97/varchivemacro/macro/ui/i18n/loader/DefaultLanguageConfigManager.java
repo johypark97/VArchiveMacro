@@ -1,10 +1,10 @@
 package com.github.johypark97.varchivemacro.macro.ui.i18n.loader;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
-import java.util.stream.Stream;
 
 public class DefaultLanguageConfigManager implements LanguageConfigManager {
     private final Path path;
@@ -15,8 +15,9 @@ public class DefaultLanguageConfigManager implements LanguageConfigManager {
 
     @Override
     public Locale load() throws IOException {
-        try (Stream<String> stream = Files.lines(path)) {
-            return stream.findFirst().map(Locale::forLanguageTag).orElse(Locale.ROOT);
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
+            String languageTag = reader.readLine();
+            return languageTag == null ? Locale.ROOT : Locale.forLanguageTag(languageTag);
         }
     }
 

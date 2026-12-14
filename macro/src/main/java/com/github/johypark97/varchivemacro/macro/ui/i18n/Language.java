@@ -32,7 +32,7 @@ public enum Language {
         resourceBundle = new LanguageInitializer(
                 configManager,
                 new DefaultLanguageResourceBundleLoader(RESOURCE_PROVIDER),
-                BASE_LOCALE).get();
+                BASE_LOCALE).loadInitialBundle();
 
         Locale.setDefault(resourceBundle.getLocale());
 
@@ -57,7 +57,7 @@ public enum Language {
         return String.format(getString(key), args);
     }
 
-    public void changeLocale(Locale locale) throws IOException {
+    public void savePreferredLocale(Locale locale) throws IOException {
         checkInitialization();
 
         configManager.save(locale);

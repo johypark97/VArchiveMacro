@@ -107,7 +107,7 @@ public class HomePresenterImpl implements Home.Presenter {
         Language language = Language.INSTANCE;
 
         try {
-            language.changeLocale(locale);
+            language.savePreferredLocale(locale);
         } catch (IOException e) {
             LOGGER.atError().setCause(e).log("Language changing error");
             homeStage.showError(language.getString("home.dialog.languageChange.error"), e);

@@ -7,11 +7,10 @@ import java.nio.file.NoSuchFileException;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
-import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class LanguageInitializer implements Supplier<ResourceBundle> {
+public class LanguageInitializer {
     private static final Logger log = LoggerFactory.getLogger(LanguageInitializer.class);
 
     private final LanguageConfigManager configManager;
@@ -38,8 +37,7 @@ public class LanguageInitializer implements Supplier<ResourceBundle> {
         }
     }
 
-    @Override
-    public ResourceBundle get() {
+    public ResourceBundle loadInitialBundle() {
         Locale locale = Locale.getDefault();
 
         try {
