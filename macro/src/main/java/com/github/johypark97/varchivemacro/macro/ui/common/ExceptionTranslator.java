@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.ui.common;
 
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import java.util.Optional;
 import javax.net.ssl.SSLHandshakeException;
 

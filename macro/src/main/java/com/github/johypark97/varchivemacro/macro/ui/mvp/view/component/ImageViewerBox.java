@@ -1,7 +1,7 @@
 package com.github.johypark97.varchivemacro.macro.ui.mvp.view.component;
 
 import com.github.johypark97.varchivemacro.libjfx.component.ImageViewer;
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;

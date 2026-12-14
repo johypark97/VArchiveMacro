@@ -2,7 +2,7 @@ package com.github.johypark97.varchivemacro.macro.ui.mvp.view;
 
 import com.github.johypark97.varchivemacro.libjfx.Mvp;
 import com.github.johypark97.varchivemacro.libjfx.component.ImageViewer;
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.ui.common.SimpleTransition;
 import com.github.johypark97.varchivemacro.macro.ui.mvp.ScannerProcessorFrame;
 import com.github.johypark97.varchivemacro.macro.ui.mvp.ScannerProcessorReview;

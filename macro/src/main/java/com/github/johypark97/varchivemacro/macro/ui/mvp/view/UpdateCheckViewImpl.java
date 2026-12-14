@@ -1,7 +1,7 @@
 package com.github.johypark97.varchivemacro.macro.ui.mvp.view;
 
 import com.github.johypark97.varchivemacro.libjfx.Mvp;
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.ui.mvp.UpdateCheck;
 import java.io.IOException;
 import java.lang.ref.WeakReference;

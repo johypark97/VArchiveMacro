@@ -2,7 +2,7 @@ package com.github.johypark97.varchivemacro.macro.ui.mvp.presenter;
 
 import com.github.johypark97.varchivemacro.macro.common.PathHelper;
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigManager;
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.common.utility.UnicodeFilter;
 import com.github.johypark97.varchivemacro.macro.common.validator.AccountFileValidator;
 import com.github.johypark97.varchivemacro.macro.common.validator.PathValidator;

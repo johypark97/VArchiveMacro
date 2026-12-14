@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.ui.mvp.viewmodel;
 
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.integration.app.scanner.review.SongData;
 import java.util.EnumSet;
 import javafx.beans.property.BooleanProperty;

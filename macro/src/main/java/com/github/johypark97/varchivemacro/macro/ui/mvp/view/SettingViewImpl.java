@@ -3,7 +3,7 @@ package com.github.johypark97.varchivemacro.macro.ui.mvp.view;
 import com.github.johypark97.varchivemacro.libjfx.Mvp;
 import com.github.johypark97.varchivemacro.libjfx.fxgui.SliderTextFieldLinker;
 import com.github.johypark97.varchivemacro.macro.common.config.model.MacroClientMode;
-import com.github.johypark97.varchivemacro.macro.common.i18n.Language;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.ui.mvp.Setting;
 import java.io.IOException;
 import java.net.URL;

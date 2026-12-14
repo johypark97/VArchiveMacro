@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.i18n.loader;
+package com.github.johypark97.varchivemacro.macro.ui.i18n.loader;
 
 import java.io.IOException;
 import java.nio.file.Files;

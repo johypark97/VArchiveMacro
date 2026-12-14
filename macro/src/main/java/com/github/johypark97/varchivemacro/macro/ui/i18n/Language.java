@@ -1,9 +1,9 @@
-package com.github.johypark97.varchivemacro.macro.common.i18n;
+package com.github.johypark97.varchivemacro.macro.ui.i18n;
 
-import com.github.johypark97.varchivemacro.macro.common.i18n.initializer.LanguageInitializer;
-import com.github.johypark97.varchivemacro.macro.common.i18n.loader.DefaultLanguageConfigManager;
-import com.github.johypark97.varchivemacro.macro.common.i18n.loader.DefaultLanguageResourceBundleLoader;
-import com.github.johypark97.varchivemacro.macro.common.i18n.loader.LanguageConfigManager;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.initializer.LanguageInitializer;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.loader.DefaultLanguageConfigManager;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.loader.DefaultLanguageResourceBundleLoader;
+import com.github.johypark97.varchivemacro.macro.ui.i18n.loader.LanguageConfigManager;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Locale;
@@ -29,8 +29,10 @@ public enum Language {
         }
 
         configManager = new DefaultLanguageConfigManager(CONFIG_PATH);
-        resourceBundle = new LanguageInitializer(configManager,
-                new DefaultLanguageResourceBundleLoader(RESOURCE_PROVIDER), BASE_LOCALE).get();
+        resourceBundle = new LanguageInitializer(
+                configManager,
+                new DefaultLanguageResourceBundleLoader(RESOURCE_PROVIDER),
+                BASE_LOCALE).get();
 
         Locale.setDefault(resourceBundle.getLocale());
 
