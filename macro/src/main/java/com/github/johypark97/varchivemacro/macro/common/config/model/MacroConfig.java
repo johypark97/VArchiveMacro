@@ -1,6 +1,8 @@
 package com.github.johypark97.varchivemacro.macro.common.config.model;
 
 import com.github.johypark97.varchivemacro.libdesktop.InputKey;
+import com.github.johypark97.varchivemacro.macro.common.config.editor.Config;
+import com.github.johypark97.varchivemacro.macro.common.config.editor.ConfigEditor;
 import com.github.johypark97.varchivemacro.macro.common.config.model.value.RangedSettingValue;
 import com.github.johypark97.varchivemacro.macro.common.config.model.value.SettingValue;
 
@@ -13,7 +15,7 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
                           RangedSettingValue<Integer> keyHoldTime,
                           RangedSettingValue<Integer> postCaptureDelay,
                           RangedSettingValue<Integer> songSwitchingTime)
-        implements ConfigEditorModel.Config<MacroConfig, MacroConfig.Editor> {
+        implements Config<MacroConfig, MacroConfig.Editor> {
     public static MacroConfig ofDefault() {
         return editDefault().commit();
     }
@@ -27,7 +29,7 @@ public record MacroConfig(SettingValue<InputKeyCombination> startDownKey,
         return new Editor(this);
     }
 
-    public static final class Editor extends ConfigEditorModel.Editor<MacroConfig, Editor> {
+    public static final class Editor extends ConfigEditor<MacroConfig, Editor> {
         @ConfigField
         private SettingValue<InputKeyCombination> startDownKey = SettingValue.of(
                 new InputKeyCombination(InputKey.CLOSE_BRACKET, false, true, false));

@@ -31,7 +31,7 @@ module varchivemacro.macro {
     requires org.bytedeco.leptonica.windows.x86_64;
     requires org.bytedeco.tesseract.windows.x86_64;
 
-    exports com.github.johypark97.varchivemacro.macro.common.config.storage.dto to com.google.gson;
+    exports com.github.johypark97.varchivemacro.macro.common.config.dto to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.integration.api.github.json to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.integration.app.license.json to com.google.gson;
     exports com.github.johypark97.varchivemacro.macro.integration.app.version.json to com.google.gson;

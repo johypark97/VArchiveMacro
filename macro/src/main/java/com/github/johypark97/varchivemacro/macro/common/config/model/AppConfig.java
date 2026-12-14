@@ -1,11 +1,13 @@
 package com.github.johypark97.varchivemacro.macro.common.config.model;
 
+import com.github.johypark97.varchivemacro.macro.common.config.editor.Config;
+import com.github.johypark97.varchivemacro.macro.common.config.editor.ConfigEditor;
 import java.util.function.UnaryOperator;
 
 public record AppConfig(MacroConfig macroConfig,
                         ScannerConfig scannerConfig,
                         ProgramConfig programConfig)
-        implements ConfigEditorModel.Config<AppConfig, AppConfig.Editor> {
+        implements Config<AppConfig, AppConfig.Editor> {
     private static final boolean DEBUG = Boolean.getBoolean("debug");
 
     public static AppConfig ofDefault() {
@@ -25,7 +27,7 @@ public record AppConfig(MacroConfig macroConfig,
         return new Editor(this);
     }
 
-    public static final class Editor extends ConfigEditorModel.Editor<AppConfig, Editor> {
+    public static final class Editor extends ConfigEditor<AppConfig, Editor> {
         @ConfigField
         private MacroConfig macroConfig = MacroConfig.ofDefault();
 

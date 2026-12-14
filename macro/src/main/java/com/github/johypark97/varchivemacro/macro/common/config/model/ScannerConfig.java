@@ -1,6 +1,8 @@
 package com.github.johypark97.varchivemacro.macro.common.config.model;
 
 import com.github.johypark97.varchivemacro.libdesktop.InputKey;
+import com.github.johypark97.varchivemacro.macro.common.config.editor.Config;
+import com.github.johypark97.varchivemacro.macro.common.config.editor.ConfigEditor;
 import com.github.johypark97.varchivemacro.macro.common.config.model.value.RangedSettingValue;
 import com.github.johypark97.varchivemacro.macro.common.config.model.value.SettingValue;
 import java.util.Set;
@@ -14,7 +16,7 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
                             RangedSettingValue<Integer> analyzerThreadCount,
                             RangedSettingValue<Integer> captureDelay,
                             RangedSettingValue<Integer> keyHoldTime)
-        implements ConfigEditorModel.Config<ScannerConfig, ScannerConfig.Editor> {
+        implements Config<ScannerConfig, ScannerConfig.Editor> {
     public static ScannerConfig ofDefault() {
         return editDefault().commit();
     }
@@ -28,7 +30,7 @@ public record ScannerConfig(SettingValue<InputKeyCombination> startKey,
         return new Editor(this);
     }
 
-    public static final class Editor extends ConfigEditorModel.Editor<ScannerConfig, Editor> {
+    public static final class Editor extends ConfigEditor<ScannerConfig, Editor> {
         @ConfigField
         private SettingValue<InputKeyCombination> startKey =
                 SettingValue.of(new InputKeyCombination(InputKey.ENTER, true, false, false));

@@ -1,47 +1,52 @@
 package com.github.johypark97.varchivemacro.macro.common.config;
 
+import com.github.johypark97.varchivemacro.macro.common.config.exception.ConfigErrorCode;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public enum AppConfigManager {
     INSTANCE; // Singleton
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(AppConfigManager.class);
+    private static final Logger log = LoggerFactory.getLogger(AppConfigManager.class);
 
     private static final Path CONFIG_FILE_PATH = Path.of("config.json");
 
-    private final AtomicBoolean initialized = new AtomicBoolean();
-    private final AtomicReference<Exception> initializationException = new AtomicReference<>();
+    private volatile boolean initialized;
+    private Exception initializationException;
 
     private AppConfigService appConfigService;
 
     public synchronized void initialize() {
-        if (initialized.get()) {
-            throw new IllegalStateException("AppConfigManager is already initialized.");
+        if (initialized) {
+            throw ConfigErrorCode.ALREADY_INITIALIZED.exception();
         }
 
-        AppConfigRepository appConfigRepository = new DefaultAppConfigRepository(CONFIG_FILE_PATH);
-        appConfigService = new DefaultAppConfigService(appConfigRepository);
+        Gson gson = new GsonBuilder().excludeFieldsWithoutExposeAnnotation()
+                .disableHtmlEscaping()
+                .serializeNulls()
+                .setPrettyPrinting()
+                .create();
+        appConfigService = new AppConfigService(new AppConfigStore(), gson, CONFIG_FILE_PATH);
 
         try {
             appConfigService.load();
         } catch (IOException e) {
-            LOGGER.atError().setCause(e).log("Failed to load config file.");
-            initializationException.set(e);
+            log.atError().setCause(e).log("Failed to load config file.");
+            initializationException = e;
         }
 
-        initialized.set(true);
+        initialized = true;
     }
 
     public Optional<Exception> getInitializationException() {
         checkInitialization();
 
-        return Optional.ofNullable(initializationException.get());
+        return Optional.ofNullable(initializationException);
     }
 
     public AppConfigService getAppConfigService() {
@@ -51,8 +56,8 @@ public enum AppConfigManager {
     }
 
     private void checkInitialization() {
-        if (!initialized.get()) {
-            throw new IllegalStateException("AppConfigManager is not initialized.");
+        if (!initialized) {
+            throw ConfigErrorCode.NOT_INITIALIZED.exception();
         }
     }
 }
