@@ -2,7 +2,7 @@ package com.github.johypark97.varchivemacro.macro.integration.context;
 
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigManager;
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigService;
-import com.github.johypark97.varchivemacro.macro.common.validator.PathValidator;
+import com.github.johypark97.varchivemacro.macro.common.utility.PathValidator;
 import com.github.johypark97.varchivemacro.macro.core.scanner.api.app.SongRecordUploadService;
 import com.github.johypark97.varchivemacro.macro.core.scanner.api.infra.exception.InvalidAccountFileException;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.app.CaptureService;

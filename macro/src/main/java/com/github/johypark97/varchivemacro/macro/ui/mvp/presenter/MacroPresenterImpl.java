@@ -8,7 +8,7 @@ import com.github.johypark97.varchivemacro.libjfxhook.domain.event.JfxHookKeyLis
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigManager;
 import com.github.johypark97.varchivemacro.macro.common.config.model.InputKeyCombination;
 import com.github.johypark97.varchivemacro.macro.common.config.model.MacroConfig;
-import com.github.johypark97.varchivemacro.macro.common.converter.JfxHookKeyEventConverter;
+import com.github.johypark97.varchivemacro.macro.ui.common.JfxHookKeyEventConverter;
 import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.integration.app.macro.MacroDirection;
 import com.github.johypark97.varchivemacro.macro.integration.app.macro.MacroProgress;

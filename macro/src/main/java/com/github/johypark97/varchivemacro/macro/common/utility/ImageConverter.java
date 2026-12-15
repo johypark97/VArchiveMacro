@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common;
+package com.github.johypark97.varchivemacro.macro.common.utility;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;

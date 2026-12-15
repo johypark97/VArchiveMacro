@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.utility;
+package com.github.johypark97.varchivemacro.macro.ui.common;
 
 import java.text.Normalizer;
 import java.util.Locale;

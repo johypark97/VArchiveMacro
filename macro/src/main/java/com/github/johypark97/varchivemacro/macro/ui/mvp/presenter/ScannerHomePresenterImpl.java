@@ -1,11 +1,11 @@
 package com.github.johypark97.varchivemacro.macro.ui.mvp.presenter;
 
-import com.github.johypark97.varchivemacro.macro.common.PathHelper;
+import com.github.johypark97.varchivemacro.macro.common.utility.PathHelper;
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigManager;
 import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
-import com.github.johypark97.varchivemacro.macro.common.utility.UnicodeFilter;
+import com.github.johypark97.varchivemacro.macro.ui.common.UnicodeFilter;
 import com.github.johypark97.varchivemacro.macro.common.validator.AccountFileValidator;
-import com.github.johypark97.varchivemacro.macro.common.validator.PathValidator;
+import com.github.johypark97.varchivemacro.macro.common.utility.PathValidator;
 import com.github.johypark97.varchivemacro.macro.core.scanner.api.infra.exception.InvalidAccountFileException;
 import com.github.johypark97.varchivemacro.macro.core.scanner.record.domain.model.SongRecordTable;
 import com.github.johypark97.varchivemacro.macro.core.scanner.song.domain.model.Song;

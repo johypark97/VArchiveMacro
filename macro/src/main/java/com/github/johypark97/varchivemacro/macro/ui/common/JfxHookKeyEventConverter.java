@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.converter;
+package com.github.johypark97.varchivemacro.macro.ui.common;
 
 import com.github.johypark97.varchivemacro.libjfxhook.domain.event.JfxHookKeyEvent;
 import com.github.johypark97.varchivemacro.macro.common.config.model.InputKeyCombination;

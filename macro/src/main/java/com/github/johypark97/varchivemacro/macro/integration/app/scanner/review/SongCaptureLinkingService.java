@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.integration.app.scanner.review;
 
-import com.github.johypark97.varchivemacro.macro.common.StringUtils;
+import com.github.johypark97.varchivemacro.macro.integration.app.common.StringDiff;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.app.CaptureService;
 import com.github.johypark97.varchivemacro.macro.core.scanner.capture.domain.model.CaptureEntry;
 import com.github.johypark97.varchivemacro.macro.core.scanner.link.app.SongCaptureLinkService;
@@ -125,7 +125,7 @@ public class SongCaptureLinkingService {
         double maximumSimilarity = -1;
 
         for (String lookupKey : lookup.keySet()) {
-            double similarity = new StringUtils.StringDiff(scannedTitle, lookupKey).getSimilarity();
+            double similarity = new StringDiff(scannedTitle, lookupKey).getSimilarity();
 
             if (similarity >= maximumSimilarity) {
                 if (similarity > maximumSimilarity) {
@@ -164,7 +164,7 @@ public class SongCaptureLinkingService {
             }
         }
 
-        StringUtils.StringDiff diff = new StringUtils.StringDiff(normalizedSongTitle,
+        StringDiff diff = new StringDiff(normalizedSongTitle,
                 captureEntry.capture().scannedTitle);
         songCaptureLinkService.save(
                 new SongCaptureLink(song, captureEntry, diff.getDistance(), diff.getSimilarity()));

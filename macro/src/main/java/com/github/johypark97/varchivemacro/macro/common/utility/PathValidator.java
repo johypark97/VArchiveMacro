@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.validator;
+package com.github.johypark97.varchivemacro.macro.common.utility;
 
 import java.io.IOException;
 import java.nio.file.InvalidPathException;

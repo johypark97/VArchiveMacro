@@ -2,7 +2,7 @@ package com.github.johypark97.varchivemacro.macro.ui.mvp.presenter;
 
 import com.github.johypark97.varchivemacro.libdesktop.InputKey;
 import com.github.johypark97.varchivemacro.libjfxhook.converter.InputKeyConverter;
-import com.github.johypark97.varchivemacro.macro.common.PathHelper;
+import com.github.johypark97.varchivemacro.macro.common.utility.PathHelper;
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigManager;
 import com.github.johypark97.varchivemacro.macro.common.config.AppConfigService;
 import com.github.johypark97.varchivemacro.macro.common.config.model.AppConfig;
@@ -11,7 +11,7 @@ import com.github.johypark97.varchivemacro.macro.common.config.model.MacroClient
 import com.github.johypark97.varchivemacro.macro.ui.i18n.Language;
 import com.github.johypark97.varchivemacro.macro.common.validator.AccountFileValidator;
 import com.github.johypark97.varchivemacro.macro.common.validator.DiskCaptureImageCacheDirectoryValidator;
-import com.github.johypark97.varchivemacro.macro.common.validator.PathValidator;
+import com.github.johypark97.varchivemacro.macro.common.utility.PathValidator;
 import com.github.johypark97.varchivemacro.macro.core.scanner.api.infra.exception.InvalidAccountFileException;
 import com.github.johypark97.varchivemacro.macro.ui.event.SettingUpdatedUiEvent;
 import com.github.johypark97.varchivemacro.macro.ui.event.UiEventBus;

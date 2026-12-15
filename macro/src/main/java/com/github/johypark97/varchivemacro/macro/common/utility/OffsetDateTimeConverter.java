@@ -1,4 +1,4 @@
-package com.github.johypark97.varchivemacro.macro.common.converter;
+package com.github.johypark97.varchivemacro.macro.common.utility;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;

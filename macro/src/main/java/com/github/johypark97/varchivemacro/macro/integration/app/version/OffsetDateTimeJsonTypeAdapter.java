@@ -1,6 +1,6 @@
 package com.github.johypark97.varchivemacro.macro.integration.app.version;
 
-import com.github.johypark97.varchivemacro.macro.common.converter.OffsetDateTimeConverter;
+import com.github.johypark97.varchivemacro.macro.common.utility.OffsetDateTimeConverter;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
