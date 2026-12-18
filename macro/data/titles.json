@@ -39,6 +39,11 @@
       // 캐릭터 선택창 ~PahNic Remix~ (feat. Funtwo)
       "id": 844,
       "value": "캐릭터 선택창 ~PahNic Remix~ (feat. Fun"
+    },
+    {
+      // NB RANGER : Eternal Promise (feat. A.MON, JUNGMATO)
+      "id": 858,
+      "value": "NB RANGER : Eternal Promise (feat. A.M"
     }
   ],
   "remap": [
@@ -480,6 +485,34 @@
       "to": "캐릭터선택창~PahNicRemix~(feat.Fun",
       "from": [
         "캐릭터선택창~PahNicRemix~(feat.Funt"
+      ]
+    },
+    {
+      // id: 857
+      "to": "LoadItUp(feat.GILHAKMI,RVNBAEK)",
+      "from": [
+        "LoaditUp(feat.GILHAKMI,RVNBAEK)"
+      ]
+    },
+    {
+      // id: 859
+      "to": "NewWay(feat.Juffie)",
+      "from": [
+        "NewWegy(feat.Juffie)"
+      ]
+    },
+    {
+      // id: 862
+      "to": "Rush(feat.SUMMERCAKE)",
+      "from": [
+        "Rush(feat.SSMMERCAKE)"
+      ]
+    },
+    {
+      // id: 864
+      "to": "Sync-HoIic(feat.VOYOON)",
+      "from": [
+        "Sync-HoIic(feat.YOYOON)"
       ]
     }
   ],

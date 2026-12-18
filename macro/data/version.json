@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03 22:40 +0900",
+  "version": "2026-12-18 19:00 +0900",
   "files": [
     {
       "path": "data/djmax.traineddata",
@@ -14,12 +14,12 @@
     {
       "path": "data/song.db",
       "request_path": "macro/data/song.db",
-      "hash": "63e5236f1dd8c7d4fbbe17bf26b92d100680dc38b35de6c14065db486b9ebf47"
+      "hash": "c3abf5eb0d404c7f5a15e0f5175984d5a046e9c058f3545299e0a769117e427c"
     },
     {
       "path": "data/titles.json",
       "request_path": "macro/data/titles.json",
-      "hash": "66d66fd42bf2035c00689e52d9817a64bbda4b819d82ce655e77dfbb3b2b79c2"
+      "hash": "0694d7c0fc46bec4d6405ff8174173150b9f00b3b308e6521dc804597e92ad3f"
     }
   ]
 }
